@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Senin için küçük bir şey hazırladım</title>
+<meta property="og:title" content="Senin için küçük bir şey hazırladım.">
+<meta property="og:description" content="Başlamak için dokun.">
+<meta property="og:type" content="website">
+<meta name="description" content="Başlamak için dokun.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
+<style>
+/*
+  VOICE   tender, quiet, nocturnal — a gift, not a website
+  IDEA    a single flower that carries its own light in the dark
+  PICTURE the procedural chrysanthemum itself, full screen, nothing beside it
+  COLOUR  black, wine, damson; gold only as light
+  TYPE    Cormorant Garamond — light italic for the voice, regular for the letter
+*/
+:root { --ivory: #ecdfcd; --gold: #e9c48e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body {
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation;
+}
+#scene { position: fixed; left: 0; top: 0; display: block; }
+
+/* ── intro ── */
+#intro {
+  position: fixed; inset: 0; z-index: 3; background: #000; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding: 24px; text-align: center;
+}
+.intro-line {
+  margin: 0; max-width: 16em; font-weight: 300; font-style: italic;
+  font-size: clamp(26px, 6.4vw, 46px); line-height: 1.18; color: var(--ivory);
+  text-wrap: balance; text-shadow: 0 0 30px rgba(255, 190, 120, .12);
+  opacity: 0; animation: rise 2.6s cubic-bezier(.2, .6, .2, 1) .5s forwards;
+}
+.intro-rule {
+  width: 76px; height: 1px; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(233, 196, 142, .8), transparent);
+  animation: fade 2s ease 1.7s forwards;
+}
+.intro-hint { margin: 0; font-size: clamp(15px, 3.8vw, 18px); letter-spacing: .04em; color: var(--gold); opacity: 0; }
+body.ready .intro-hint { animation: fade 1.6s ease 2.2s forwards, breathe 3.4s ease-in-out 3.8s infinite; }
+#intro.gone { opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 0s linear 1.4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fade { to { opacity: .9; } }
+@keyframes breathe { 0%, 100% { opacity: .9; } 50% { opacity: .36; } }
+
+/* ── the letter ── */
+#message {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none;
+  display: flex; justify-content: center; align-items: flex-end;
+  padding: 16vh max(22px, 5vw) calc(24px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(3, 0, 2, .8) 0%, rgba(3, 0, 2, .58) 48%, rgba(3, 0, 2, 0) 100%);
+  opacity: 0; transition: opacity 2.4s ease;
+}
+#message.on { opacity: 1; }
+.msg-inner {
+  max-width: 35em; text-align: center; font-size: 19px; line-height: 1.5; font-weight: 400;
+  color: var(--ivory); text-wrap: pretty; text-shadow: 0 1px 14px rgba(0, 0, 0, .65);
+}
+.msg-inner p { margin: 0 0 .6em; }
+.msg-inner p.love {
+  margin: .55em 0 0; font-style: italic; font-size: 1.34em; color: var(--gold);
+  text-shadow: 0 0 24px rgba(255, 170, 90, .3);
+}
+.w { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; opacity: 0; will-change: opacity, transform; }
+#message.shown .ch { opacity: 1; transform: none; }
+.heart { display: inline-block; font-style: normal; margin-left: .12em; }
+#message.loved .heart { animation: heart 3.6s ease-in-out infinite; }
+@keyframes heart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+body.side #message {
+  left: auto; top: 0; width: min(52vw, 600px); align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) calc(26px + env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) 5vw;
+  background: linear-gradient(to left, rgba(3, 0, 2, .82) 0%, rgba(3, 0, 2, .55) 62%, rgba(3, 0, 2, 0) 100%);
+}
+body.side .msg-inner { text-align: left; }
+
+/* ── after the letter ── */
+#controls {
+  position: fixed; z-index: 4; display: flex; gap: 10px; opacity: 0; visibility: hidden;
+  top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right));
+}
+#controls.on { opacity: 1; visibility: visible; transition: opacity 1.6s ease; }
+#controls button {
+  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  font: 500 16px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; color: var(--ivory);
+  background: rgba(24, 6, 16, .42); border: 1px solid rgba(233, 196, 142, .28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: border-color .4s ease, background .4s ease;
+}
+#controls button:hover { border-color: rgba(233, 196, 142, .6); background: rgba(40, 10, 26, .55); }
+#controls button:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+#controls svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+#sound { width: 44px; padding: 0 !important; justify-content: center; }
+#sound.off .waves { opacity: 0; }
+
+/* ── if WebGL or the libraries are unavailable, the letter still arrives ── */
+html.fallback #scene { display: none; }
+html.fallback body { background: radial-gradient(ellipse at 50% 28%, #2b0716 0%, #0b0107 46%, #000 78%); }
+html.fallback .msg-inner p { opacity: 0; transition: opacity 1.8s ease; }
+html.fallback #message.shown .msg-inner p { opacity: 1; }
+html.fallback #message.shown .msg-inner p:nth-child(2) { transition-delay: 2.5s; }
+html.fallback #message.shown .msg-inner p:nth-child(3) { transition-delay: 7s; }
+html.fallback #message.shown .msg-inner p:nth-child(4) { transition-delay: 10s; }
+html.fallback #message.shown .msg-inner p:nth-child(5) { transition-delay: 13s; }
+html.fallback #message.shown .msg-inner p:nth-child(6) { transition-delay: 16s; }
+html.fallback #message { padding-bottom: 18vh; }
+</style>
+<script>
+  (function () {
+    function fallback() {
+      if (window.__kpFallbackOn) return;
+      window.__kpFallbackOn = true;
+      document.documentElement.classList.add('fallback');
+      document.body.classList.add('ready');
+      var intro = document.getElementById('intro');
+      intro.addEventListener('click', function () {
+        intro.style.transition = 'opacity 1.2s ease';
+        intro.style.opacity = '0';
+        setTimeout(function () { intro.style.display = 'none'; }, 1300);
+        var m = document.getElementById('message');
+        m.classList.add('on');
+        setTimeout(function () { m.classList.add('shown'); }, 700);
+      }, { once: true });
+    }
+    window.__kpFallback = fallback;
+    window.addEventListener('load', function () {
+      setTimeout(function () { if (!window.__kpBooted) fallback(); }, 15000);
+    });
+  })();
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<section id="intro" role="button" tabindex="0" aria-label="Başlamak için dokun">
+  <p class="intro-line">Senin için küçük bir şey hazırladım.</p>
+  <span class="intro-rule" aria-hidden="true"></span>
+  <p class="intro-hint">Başlamak için dokun.</p>
+</section>
+
+<section id="message" aria-live="polite">
+  <div class="msg-inner">
+    <p>Bu kasım sana bir kasımpatı almak istemiştim.</p>
+    <p>Ama bazen hayatın koşuşturmacası içinde, insanın en çok yapmak istediği şeylere bile vakit ayırması zorlaşabiliyor. Sürekli çalışırken bir türlü denk getiremedim. Açıkçası içimde kaldı.</p>
+    <p>Ben de bu kez sana bir çiçek almak yerine, senin için bir tane oluşturmaya karar verdim.</p>
+    <p>Belki biraz geç kaldı ama bazı çiçekler mevsimi geçse de açmaya değer.</p>
+    <p>Bu kasımpatı, kasım ayından sana kalan küçük bir hatıra olsun.</p>
+    <p class="love">Seni seviyorum. <span class="heart">❤️</span></p>
+  </div>
+</section>
+
+<div id="controls">
+  <button id="replay" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.6h3.6"/></svg>
+    Tekrar izle
+  </button>
+  <button id="sound" type="button" aria-label="Müzik" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  </button>
+</div>
+
+<script type="module">
+// ── Ayarlar ──────────────────────────────────────────────
+// Dokununca başlayan yumuşak müziği istemiyorsan false yap:
+const MUSIC_ON = true;
+// ─────────────────────────────────────────────────────────
+// ════════ shaders.js ════════
+// ─────────────────────────────────────────────────────────────
+//  GLSL — written in GLSL1 style; Three.js converts it for WebGL2.
+//  (attribute/varying/gl_FragColor/texture2D are remapped by Three)
+// ─────────────────────────────────────────────────────────────
+
+const COMMON = /* glsl */ `
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float vnoise2(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float fbm2(vec2 p) {
+  float s = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    s += a * vnoise2(p);
+    p = p * 2.07 + vec2(3.1, 1.7);
+    a *= 0.5;
+  }
+  return s / 0.875;
+}
+`;
+
+// Lighting uniforms shared by every lit surface
+const LIGHTS = /* glsl */ `
+uniform vec3 uKeyDir;
+uniform vec3 uKeyCol;
+uniform vec3 uRimDir;
+uniform vec3 uRimCol;
+uniform vec3 uAmb;
+uniform vec3 uCorePos;
+uniform vec3 uCoreCol;
+uniform vec3 uBackPos;
+uniform vec3 uBackCol;
+uniform vec3 uGold;
+`;
+
+// ───────────────────────── PETALS ─────────────────────────
+// Every petal is an instance of one thin strip (u: along, v: across).
+// The vertex shader bends that strip into a real petal: integrated spine
+// curve, spoon-like cross section, twist, ruffle, and the opening motion.
+const PETAL_VS = /* glsl */ `
+uniform float uTime;
+uniform float uClock;    // growth clock
+uniform float uClock2;   // unfurl clock
+uniform float uBreath;
+uniform float uRipple;
+uniform float uRippleAmp;
+uniform vec3 uClosed;    // closed pose: pitch, extra pitch for inner, curl
+
+attribute vec4 aShapeA;  // length, width, pitch, curl
+attribute vec4 aShapeB;  // hook, twist, base radius, cup
+attribute vec4 aAnim;    // start, duration, seed, tint
+attribute vec4 aPlace;   // azimuth, ring, base height, roll
+
+varying vec2 vUv;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+varying vec3 vTanW;
+varying vec3 vSideW;
+varying vec4 vInfo;
+varying float vLocalY;
+
+float springEase(float x) {
+  return 1.0 - exp(-5.5 * x) * cos(6.4 * x);
+}
+
+void main() {
+  float u = position.x;
+  float v = position.y;
+  float ring = aPlace.y;
+  float seed = aAnim.z;
+
+  float p = clamp((uClock - aAnim.x) / aAnim.y, 0.0, 1.0);
+  float q = clamp((uClock2 - aAnim.x) / aAnim.y, 0.0, 1.0);
+  float grow = smoothstep(0.0, 0.62, p);
+  float birth = smoothstep(0.0, 0.14, p);
+  float unf = springEase(smoothstep(0.06, 1.0, q));
+
+  float pitch = mix(uClosed.x + uClosed.y * (1.0 - ring), aShapeA.z, unf);
+  float curl  = mix(uClosed.z, aShapeA.w, unf);
+  float hook  = aShapeB.x * unf;
+  float len   = aShapeA.x * mix(0.16, 1.0, grow);
+  float wid   = aShapeA.y * mix(0.5, 1.0, grow);
+  float cup   = mix(2.7, aShapeB.w, unf);
+
+  // breathing: a slow wave from the centre outwards
+  float wave = sin(uTime * 1.1 - ring * 3.4 + seed * 6.2831);
+  pitch += uBreath * (0.014 + 0.02 * ring) * wave;
+  curl  += uBreath * 0.03 * sin(uTime * 0.63 + seed * 17.0);
+  // touch ripple
+  float rp = uRipple - ring * 0.75;
+  pitch += uRippleAmp * step(0.0, rp) * exp(-rp * 2.4) * sin(rp * 12.0) * (0.25 + ring);
+
+  // each petal also sweeps a little sideways, so the bloom swirls
+  float sideK = (fract(seed * 17.31) - 0.5) * (0.5 + 1.1 * ring) * unf;
+  float sideH = (fract(seed * 5.77) - 0.5) * 1.4 * ring * unf;
+
+  // spine: integrate a 3D tangent (pitch θ, sideways ψ) along the petal
+  vec3 sp = vec3(0.0);
+  float ds = u / 10.0;
+  for (int i = 0; i < 10; i++) {
+    float s = (float(i) + 0.5) * ds;
+    float th = pitch + curl * s + hook * s * s * s;
+    float ps = sideK * s + sideH * s * s * s;
+    float ct = cos(th);
+    sp += vec3(ct * cos(ps), sin(th), ct * sin(ps));
+  }
+  sp *= ds * len;
+
+  float thU = pitch + curl * u + hook * u * u * u;
+  float psU = sideK * u + sideH * u * u * u;
+  float cth = cos(thU), sth = sin(thU), cps = cos(psU), sps = sin(psU);
+  vec3 T  = vec3(cth * cps, sth, cth * sps);
+  vec3 N0 = vec3(-sth * cps, cth, -sth * sps);
+  vec3 B0 = vec3(-sps, 0.0, cps);
+  float tw = aShapeB.y * u * unf;
+  float ctw = cos(tw);
+  float stw = sin(tw);
+  vec3 Nn = N0 * ctw + B0 * stw;
+  vec3 Bn = B0 * ctw - N0 * stw;
+
+  // outline: narrow claw at the base, strap body, rounded tip
+  float wp = mix(0.26, 1.0, smoothstep(0.0, 0.32, u));
+  float tt = clamp((u - 0.78) / 0.22, 0.0, 1.0);
+  wp *= sqrt(max(1.0 - tt * tt, 0.0));
+  float halfW = 0.5 * wid * wp;
+
+  // cross section: circular arc (spoon / channel), opening towards the tip
+  float phi = max(cup * mix(1.0, 0.42, u), 0.05);
+  float a = 0.5 * phi * v;
+  float rho = halfW / (0.5 * phi);
+  float lat = rho * sin(a);
+  float lift = rho * (1.0 - cos(a));
+  float ruffle = 0.10 * halfW * sin(u * 21.0 + seed * 37.0) * v * v * unf;
+  vec3 nS = Nn * cos(a) - Bn * sin(a);
+
+  vec3 pos = sp + Bn * lat + Nn * (lift + ruffle);
+
+  // sideways lean around the radial axis
+  float roll = aPlace.w * unf;
+  float cr = cos(roll);
+  float sr = sin(roll);
+  mat3 Rr = mat3(1.0, 0.0, 0.0,  0.0, cr, sr,  0.0, -sr, cr);
+  pos = Rr * pos; nS = Rr * nS; T = Rr * T; Bn = Rr * Bn;
+
+  pos *= birth;
+  pos += vec3(aShapeB.z, aPlace.z, 0.0);
+
+  float az = aPlace.x;
+  float ca = cos(az);
+  float sa = sin(az);
+  mat3 Ry = mat3(ca, 0.0, -sa,  0.0, 1.0, 0.0,  sa, 0.0, ca);
+  pos = Ry * pos; nS = Ry * nS; T = Ry * T; Bn = Ry * Bn;
+
+  vLocalY = pos.y;
+  vec4 wpos = modelMatrix * vec4(pos, 1.0);
+  mat3 m3 = mat3(modelMatrix);
+  vPosW = wpos.xyz;
+  vNrmW = m3 * nS;
+  vTanW = m3 * T;
+  vSideW = m3 * Bn;
+  vUv = vec2(u, v);
+  vInfo = vec4(ring, q, seed, aAnim.w);
+  gl_Position = projectionMatrix * viewMatrix * wpos;
+}
+`;
+
+const PETAL_FS = /* glsl */ `
+${LIGHTS}
+uniform vec3 uSweepDir;
+uniform float uSweep;
+uniform float uSweepAmt;
+uniform float uBirthGlow;
+uniform float uTransAmt;
+uniform float uSpecAmt;
+uniform vec3 uC0;
+uniform vec3 uC1;
+uniform vec3 uC2;
+uniform vec3 uP1;
+uniform vec3 uP2;
+uniform vec3 uU1;
+uniform vec3 uU2;
+
+varying vec2 vUv;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+varying vec3 vTanW;
+varying vec3 vSideW;
+varying vec4 vInfo;
+varying float vLocalY;
+
+${COMMON}
+
+void main() {
+  vec3 N = normalize(vNrmW);
+  vec3 T = normalize(vTanW);
+  vec3 B = normalize(vSideW);
+  float side = gl_FrontFacing ? 1.0 : -1.0;
+  N *= side;
+  vec3 V = normalize(cameraPosition - vPosW);
+  float u = vUv.x;
+  float v = vUv.y;
+  float ring = vInfo.x;
+  float open = vInfo.y;
+  float seed = vInfo.z;
+  float tint = vInfo.w;
+
+  // fine longitudinal veins / ridges (faded out when too fine to resolve)
+  float rf = v * 9.0 + sin(u * 6.0 + seed * 13.0) * 0.35;
+  float rw = fwidth(rf);
+  float ridge = 1.0 - smoothstep(0.14, 0.5, rw);
+  float rc = cos(rf * 6.2831853);
+  N = normalize(N + B * (rc * 0.065 * ridge * side));
+  float groove = 0.5 + 0.5 * sin(rf * 6.2831853);
+
+  // pigment
+  float tipMix = smoothstep(0.2, 1.0, u);
+  vec3 top = mix(mix(uC1, uC2, tipMix), mix(uP1, uP2, tipMix), tint);
+  top = mix(uC0, top, smoothstep(0.0, 0.4, u));
+  vec3 und = mix(uU1, uU2, tipMix);
+  und = mix(uC0 * 1.4, und, smoothstep(0.0, 0.32, u));
+  vec3 alb = side > 0.0 ? top : und;
+  alb *= 0.62 + 0.66 * fract(seed * 91.7);
+  alb *= mix(1.0, 0.93 + 0.07 * groove, ridge * step(0.0, side));
+  float edge = smoothstep(0.6, 1.0, abs(v));
+  alb *= 1.0 + edge * 0.18;
+
+  // cheap occlusion: deep inside the flower and near the petal base
+  float ao = mix(0.05, 1.0, pow(smoothstep(0.0, 0.82, u), 1.3));
+  ao *= mix(0.35, 1.0, smoothstep(0.0, 0.7, ring));
+  // lower layers sit in the shade of the ones above
+  ao *= mix(0.42, 1.0, smoothstep(-0.95, 0.05, vLocalY));
+
+  // key light: wrapped diffuse + satin (anisotropic along the petal) + spec
+  vec3 L = normalize(uKeyDir);
+  float ndl = dot(N, L);
+  float diff = sat((ndl + 0.18) / 1.18);
+  float transK = sat(-ndl);
+  vec3 H = normalize(L + V);
+  float th = dot(T, H);
+  float sinTH = sqrt(max(1.0 - th * th, 0.0));
+  float nh = sat(dot(N, H));
+  float vis = sat(ndl * 1.5 + 0.25);
+  // satin: thin lines of light running along each petal's channel and veins
+  float satin = pow(sinTH, 30.0) * pow(nh, 44.0) * vis;
+  float satinSoft = pow(sinTH, 12.0) * pow(nh, 9.0) * vis;
+  float satinWide = pow(sinTH, 6.0) * pow(nh, 3.0) * vis;
+
+  // rim from behind
+  vec3 R = normalize(uRimDir);
+  float nv = sat(dot(N, V));
+  float fres = pow(1.0 - nv, 3.0);
+  float rimL = sat(dot(N, R) + 0.2);
+
+  // the distant light shining through the petals
+  vec3 Lb = normalize(uBackPos - vPosW);
+  float transB = pow(sat(dot(-V, Lb)), 6.0) * sat(-dot(N, Lb) + 0.35);
+
+  // the warm light inside the flower
+  vec3 dc = uCorePos - vPosW;
+  float d2 = dot(dc, dc);
+  vec3 Lc = dc * inversesqrt(max(d2, 1e-5));
+  float att = 1.0 / (1.0 + d2 * 12.0);
+  float ndc = dot(N, Lc);
+  float coreD = sat(ndc * 0.7 + 0.3) * att;
+  float coreT = sat(-ndc + 0.25) * att;
+
+  vec3 transCol = alb * vec3(2.6, 0.75, 0.95);
+  // thin tips and outer petals let the light through; the dense heart does not
+  float thin = smoothstep(0.25, 1.0, u) * (0.3 + 0.7 * ring) * (0.75 + 0.25 * edge);
+
+  vec3 col = alb * (uAmb + uKeyCol * diff) * ao;
+  col += transCol * (uKeyCol * transK * 0.3 + uBackCol * transB * 0.75) * uTransAmt * thin;
+  col += alb * uCoreCol * coreD * 1.4 + transCol * uCoreCol * coreT * 2.0;
+  // ember glow where the petals rise out of the heart
+  col += uCoreCol * att * att * (1.0 - smoothstep(0.0, 0.55, u)) * (1.0 - ring) * 0.09;
+  vec3 specCol = mix(uKeyCol, uGold, 0.45);
+  // velvet sheen keeps the petal's own colour; only the thin satin line is gold-white
+  col += alb * uKeyCol * (satinWide * 0.45 + satinSoft * 1.3) * ao * uSpecAmt;
+  col += specCol * satin * 0.8 * ao * uSpecAmt;
+  col += uRimCol * fres * rimL * alb * 1.15;
+
+  // a soft band of light that sweeps across the bloom
+  float sw = dot(vPosW, uSweepDir) - uSweep;
+  float swm = exp(-sw * sw * 9.0) * uSweepAmt;
+  col += swm * (uGold * satin * 1.4 + alb * uGold * (satinWide * 2.2 + fres * 1.2));
+
+  // newborn petals carry a little of the light they came from
+  float bg = step(0.0005, open) * (1.0 - smoothstep(0.0, 0.55, open));
+  col += uGold * bg * uBirthGlow * (0.12 + 0.88 * u * u) * 0.42;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+// ───────────────────────── STEM ─────────────────────────
+const STEM_VS = /* glsl */ `
+uniform float uGrow;
+uniform vec3 uTip;
+attribute vec3 aCenter;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+varying vec2 vSt;
+void main() {
+  float t = uv.x;
+  float k = 1.0 - smoothstep(uGrow - 0.03, uGrow, t);
+  vec3 p = mix(aCenter, position, k);
+  if (t > uGrow) p = uTip;
+  vec4 wp = modelMatrix * vec4(p, 1.0);
+  vPosW = wp.xyz;
+  vNrmW = mat3(modelMatrix) * normal;
+  vSt = uv;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+const STEM_FS = /* glsl */ `
+${LIGHTS}
+uniform float uGrow;
+uniform float uStemGlow;
+uniform vec3 uStemA;
+uniform vec3 uStemB;
+uniform vec3 uStemTop;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+varying vec2 vSt;
+${COMMON}
+void main() {
+  vec3 N = normalize(vNrmW);
+  vec3 V = normalize(cameraPosition - vPosW);
+  float t = vSt.x;
+  float rid = sin(vSt.y * 6.2831853 * 7.0);
+  vec3 alb = mix(uStemA, uStemB, 0.5 + 0.3 * rid);
+  alb = mix(alb, uStemTop, smoothstep(0.72, 1.0, t) * 0.65);
+  vec3 L = normalize(uKeyDir);
+  float ndl = dot(N, L);
+  float diff = sat((ndl + 0.3) / 1.3);
+  vec3 H = normalize(L + V);
+  float spec = pow(sat(dot(N, H)), 36.0) * 0.22 * sat(ndl + 0.2);
+  float fres = pow(1.0 - sat(dot(N, V)), 2.5);
+  float rimL = sat(dot(N, normalize(uRimDir)) + 0.6);
+  vec3 col = alb * (uAmb + uKeyCol * diff) + uKeyCol * spec * vec3(0.85, 1.0, 0.8);
+  col += uRimCol * fres * rimL * 0.3;
+  // the light of growth climbing the stem
+  float g = (t - uGrow) / 0.035;
+  col += uGold * exp(-g * g) * uStemGlow * 2.6;
+  col += uGold * exp(-max(uGrow - t, 0.0) * 9.0) * step(t, uGrow) * uStemGlow * 0.12;
+  // warmth from the bloom above
+  vec3 dc = uCorePos - vPosW;
+  col += alb * uCoreCol * 0.5 / (1.0 + dot(dc, dc) * 6.0);
+  col *= smoothstep(0.0, 0.16, t);
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+// ───────────────────────── LEAVES ─────────────────────────
+const LEAF_VS = /* glsl */ `
+uniform float uTime;
+uniform float uGrow;
+uniform float uBreath;
+attribute vec4 aNode;    // xyz: node position, w: node position along stem (0..1)
+attribute vec4 aLeafA;   // azimuth, elevation, length, half-width ratio
+attribute vec4 aLeafB;   // curl, fold, seed, twist
+varying vec2 vL;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+varying float vOpen;
+void main() {
+  float x = position.x;
+  float y = position.y;
+  float open = smoothstep(aNode.w + 0.012, aNode.w + 0.2, uGrow);
+  float o2 = 1.0 - exp(-5.0 * open) * cos(5.5 * open);
+  float len = aLeafA.z * mix(0.12, 1.0, smoothstep(0.0, 0.75, open));
+  float hw = aLeafA.w * len * mix(0.3, 1.0, smoothstep(0.1, 1.0, open));
+  float fold = mix(1.25, aLeafB.y, o2);
+  float th0 = mix(1.38, aLeafA.y, o2);
+  float curl = mix(0.1, aLeafB.x, o2);
+  th0 += sin(uTime * 0.8 + aLeafB.z * 10.0) * 0.025 * uBreath;
+
+  vec2 sp = vec2(0.0);
+  float ds = x / 6.0;
+  for (int i = 0; i < 6; i++) {
+    float s = (float(i) + 0.5) * ds;
+    float th = th0 - curl * s;
+    sp += vec2(cos(th), sin(th));
+  }
+  sp *= ds * len;
+  float thx = th0 - curl * x;
+  vec3 T = vec3(cos(thx), sin(thx), 0.0);
+  vec3 Nn = vec3(-sin(thx), cos(thx), 0.0);
+  vec3 Bn = vec3(0.0, 0.0, 1.0);
+  float tw = aLeafB.w * x * o2;
+  vec3 N2 = Nn * cos(tw) + Bn * sin(tw);
+  vec3 B2 = Bn * cos(tw) - Nn * sin(tw);
+
+  float sgn = y < 0.0 ? -1.0 : 1.0;
+  float ay = abs(y);
+  // soft cupping of each half plus the V fold along the midrib
+  float f = fold + 0.25 * ay;
+  float lat = y * hw * cos(f);
+  float lift = ay * hw * sin(f);
+  vec3 pos = vec3(sp, 0.0) + B2 * lat + N2 * lift;
+  vec3 nrm = N2 * cos(f) - B2 * (sgn * sin(f));
+  pos *= smoothstep(0.0, 0.12, open);
+
+  float az = aLeafA.x;
+  float ca = cos(az);
+  float sa = sin(az);
+  mat3 Ry = mat3(ca, 0.0, -sa,  0.0, 1.0, 0.0,  sa, 0.0, ca);
+  pos = Ry * pos + aNode.xyz;
+  nrm = Ry * nrm;
+
+  vec4 wp = modelMatrix * vec4(pos, 1.0);
+  vPosW = wp.xyz;
+  vNrmW = mat3(modelMatrix) * nrm;
+  vL = vec2(x, y * aLeafA.w);
+  vOpen = open;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+const LEAF_FS = /* glsl */ `
+${LIGHTS}
+uniform vec3 uLeafTop;
+uniform vec3 uLeafBot;
+uniform vec3 uLeafVein;
+varying vec2 vL;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+varying float vOpen;
+${COMMON}
+float sdEl(vec2 p, vec2 c, vec2 r, float ang) {
+  p -= c;
+  float cs = cos(ang);
+  float sn = sin(ang);
+  p = vec2(cs * p.x + sn * p.y, -sn * p.x + cs * p.y);
+  return (length(p / r) - 1.0) * min(r.x, r.y);
+}
+float smin(float a, float b, float k) {
+  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+  return mix(b, a, h) - k * h * (1.0 - h);
+}
+float leafSDF(vec2 p) {
+  vec2 q = vec2(p.x, abs(p.y));
+  float d = sdEl(q, vec2(0.56, 0.0), vec2(0.36, 0.085), 0.0);
+  d = smin(d, sdEl(q, vec2(0.81, 0.0), vec2(0.19, 0.15), 0.0), 0.03);
+  d = smin(d, sdEl(q, vec2(0.60, 0.15), vec2(0.15, 0.085), 0.55), 0.025);
+  d = smin(d, sdEl(q, vec2(0.38, 0.14), vec2(0.12, 0.07), 0.8), 0.02);
+  float pd = max(q.y - 0.016, abs(q.x - 0.1) - 0.1);
+  d = smin(d, pd, 0.02);
+  d += 0.0055 * sin(p.x * 90.0 + q.y * 140.0);
+  return d;
+}
+void main() {
+  float d = leafSDF(vL);
+  float aa = fwidth(d) * 0.85 + 1e-4;
+  float alpha = sat(0.5 - d / aa);
+  if (alpha < 0.02) discard;
+  vec3 N = normalize(vNrmW);
+  float side = gl_FrontFacing ? 1.0 : -1.0;
+  N *= side;
+  vec3 V = normalize(cameraPosition - vPosW);
+  float ay = abs(vL.y);
+  float mid = 1.0 - smoothstep(0.0, 0.011, ay);
+  float lv = abs(fract((vL.x - ay * 1.25) * 8.0) - 0.5);
+  float latV = (1.0 - smoothstep(0.0, 0.07, lv)) * smoothstep(0.015, 0.05, ay) * (1.0 - smoothstep(-0.04, 0.0, d));
+  vec3 alb = side > 0.0 ? uLeafTop : uLeafBot;
+  alb = mix(alb, uLeafVein, max(mid, latV * 0.55) * 0.65);
+  alb *= 0.75 + 0.25 * smoothstep(0.0, 0.5, vL.x);
+  vec3 L = normalize(uKeyDir);
+  float ndl = dot(N, L);
+  float diff = sat((ndl + 0.3) / 1.3);
+  vec3 H = normalize(L + V);
+  float spec = pow(sat(dot(N, H)), 30.0) * 0.18 * sat(ndl + 0.2);
+  float fres = pow(1.0 - sat(dot(N, V)), 3.0);
+  float rimL = sat(dot(N, normalize(uRimDir)) + 0.6);
+  float trans = sat(-ndl) * 0.25;
+  vec3 col = alb * (uAmb + uKeyCol * (diff + trans * vec3(0.6, 1.0, 0.4)));
+  col += uKeyCol * spec;
+  col += uRimCol * fres * rimL * 0.5;
+  vec3 dc = uCorePos - vPosW;
+  col += alb * uCoreCol * 0.6 / (1.0 + dot(dc, dc) * 5.0);
+  float unfold = step(0.002, vOpen) * (1.0 - smoothstep(0.0, 0.75, vOpen));
+  col += uGold * unfold * (0.05 + 0.25 * fres) * (0.4 + mid);
+  gl_FragColor = vec4(col, alpha);
+}
+`;
+
+// ───────────── RECEPTACLE / CORE (simple lit + emissive) ─────────────
+const SOLID_VS = /* glsl */ `
+varying vec3 vPosW;
+varying vec3 vNrmW;
+void main() {
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vPosW = wp.xyz;
+  vNrmW = mat3(modelMatrix) * normal;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+const SOLID_FS = /* glsl */ `
+${LIGHTS}
+uniform vec3 uAlbedo;
+uniform vec3 uEmit;
+uniform float uEmitAmt;
+varying vec3 vPosW;
+varying vec3 vNrmW;
+${COMMON}
+void main() {
+  vec3 N = normalize(vNrmW);
+  vec3 V = normalize(cameraPosition - vPosW);
+  float diff = sat((dot(N, normalize(uKeyDir)) + 0.3) / 1.3);
+  float fres = pow(1.0 - sat(dot(N, V)), 2.0);
+  vec3 col = uAlbedo * (uAmb + uKeyCol * diff);
+  col += uRimCol * fres * 0.035;
+  col += uEmit * uEmitAmt * (0.55 + 0.45 * (1.0 - fres));
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+// ───────────────────────── PARTICLES ─────────────────────────
+const PART_VS = /* glsl */ `
+uniform float uTime;
+uniform float uAppear;
+uniform float uOrbit;
+uniform float uGather;
+uniform float uFocus;
+uniform float uPxScale;
+uniform float uPulse;
+uniform vec3 uCenter;
+uniform vec3 uGoldA;
+uniform vec3 uGoldB;
+attribute vec4 aData;    // size, speed, group, phase
+varying float vAlpha;
+varying float vBlur;
+varying vec3 vColor;
+void main() {
+  float r = position.x;
+  float ang0 = position.y;
+  float h0 = position.z;
+  float size = aData.x;
+  float speed = aData.y;
+  float group = aData.z;
+  float ph = aData.w;
+  float seed = fract(ph * 0.1591549 + r * 0.37);
+
+  float ang = ang0 + uTime * speed * (0.18 + 0.82 * uOrbit * (group < 0.5 ? 1.0 : 0.35));
+  float h = h0;
+  if (group > 1.5) {
+    // golden motes rising along the stem
+    h = -4.6 + mod(h0 + 4.6 + uTime * speed * 2.2, 5.0);
+  }
+  h += sin(uTime * 0.3 + ph) * 0.14;
+  float rr = r;
+  if (group < 0.5) rr = mix(r, 0.9 + (r - 0.8) * 0.62, uGather);
+  vec3 p = vec3(cos(ang) * rr, h, sin(ang) * rr);
+  p += 0.12 * vec3(sin(uTime * 0.21 + ph * 3.0), sin(uTime * 0.17 + ph * 5.0), cos(uTime * 0.19 + ph * 7.0));
+  if (group < 0.5) p += uCenter;
+
+  vec4 mv = viewMatrix * vec4(p, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float depth = max(-mv.z, 0.05);
+  float coc = abs(depth - uFocus) / depth;
+  float px = size * (1.0 + coc * 5.0) * uPxScale / depth;
+  float ps = clamp(px, 1.0, 64.0);
+  gl_PointSize = ps;
+
+  float appear = smoothstep(seed * 0.85, seed * 0.85 + 0.15, uAppear);
+  float tw = 0.62 + 0.38 * sin(uTime * (0.9 + seed * 2.2) + ph * 6.0);
+  float pulse = 1.0 + uPulse * (group < 0.5 ? 2.5 : 0.8);
+  float gk = group < 0.5 ? 1.0 : (group < 1.5 ? 0.3 : 0.8);
+  vAlpha = gk * appear * tw * pulse / (1.0 + coc * coc * 14.0) * min(px / ps, 1.0);
+  vBlur = clamp(coc * 2.5, 0.0, 1.0);
+  vColor = mix(uGoldA, uGoldB, fract(seed * 7.31));
+}
+`;
+
+const PART_FS = /* glsl */ `
+varying float vAlpha;
+varying float vBlur;
+varying vec3 vColor;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float d = length(c) * 2.0;
+  if (d > 1.0) discard;
+  float sharp = exp(-d * d * 7.0);
+  float bokeh = (1.0 - smoothstep(0.72, 1.0, d)) * (0.55 + 0.45 * smoothstep(0.45, 0.95, d));
+  float a = mix(sharp, bokeh * 0.13, vBlur);
+  gl_FragColor = vec4(vColor * a * vAlpha, 0.0);
+}
+`;
+
+// ───────────────────────── BACKGROUND ─────────────────────────
+const BG_VS = /* glsl */ `
+varying vec2 vNdc;
+void main() {
+  vNdc = position.xy;
+  gl_Position = vec4(position.xy, 0.9999, 1.0);
+}
+`;
+
+const BG_FS = /* glsl */ `
+uniform mat4 uInvViewProj;
+uniform vec3 uCamPos;
+uniform vec3 uLightPos;
+uniform float uGlow;
+uniform float uGlowSize;
+uniform float uTime;
+uniform vec3 uGold;
+uniform vec3 uWine;
+uniform vec3 uViolet;
+varying vec2 vNdc;
+${COMMON}
+void main() {
+  vec4 wp = uInvViewProj * vec4(vNdc, 1.0, 1.0);
+  vec3 rd = normalize(wp.xyz / wp.w - uCamPos);
+  vec3 ld = normalize(uLightPos - uCamPos);
+  float c = dot(rd, ld);
+  float ang = c > 0.0 ? asin(min(length(cross(rd, ld)), 1.0)) : 2.0;
+  float s = max(uGlowSize, 0.05);
+  float core = exp(-(ang * ang) / (0.01 * s * s));
+  float halo = exp(-ang / (0.1 * s));
+  float haze = exp(-ang / (0.26 * s));
+  float wide = exp(-ang / (0.95 * s));
+  vec2 sph = vec2(atan(rd.x, -rd.z), asin(clamp(rd.y, -1.0, 1.0)));
+  float n = fbm2(sph * vec2(2.3, 3.1) + vec2(uTime * 0.012, uTime * 0.004));
+  float n2 = fbm2(sph * vec2(6.0, 8.0) - vec2(uTime * 0.02, 0.0));
+  float fog = mix(0.45, 1.4, n) * (0.7 + 0.3 * n2);
+  vec3 rose = mix(uWine * 2.6, uGold, 0.32);
+  vec3 col = uViolet * wide * 0.075 * fog;
+  col += uWine * haze * 0.2 * fog;
+  col += rose * halo * 0.11;
+  col += uGold * core * 0.16;
+  col *= uGlow;
+  gl_FragColor = vec4(col, 0.0);
+}
+`;
+
+// ───────────────────────── POST ─────────────────────────
+const FS_VS = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.0, 1.0);
+}
+`;
+
+const PREFILTER_FS = /* glsl */ `
+uniform sampler2D tSrc;
+uniform vec2 uTexel;
+uniform float uThreshold;
+uniform float uKnee;
+varying vec2 vUv;
+void main() {
+  vec4 o = uTexel.xyxy * vec4(-0.5, -0.5, 0.5, 0.5);
+  vec3 c = 0.25 * (texture2D(tSrc, vUv + o.xy).rgb + texture2D(tSrc, vUv + o.zy).rgb
+                 + texture2D(tSrc, vUv + o.xw).rgb + texture2D(tSrc, vUv + o.zw).rgb);
+  c = min(c, vec3(24.0));
+  float br = max(c.r, max(c.g, c.b));
+  float rq = clamp(br - uThreshold + uKnee, 0.0, 2.0 * uKnee);
+  rq = (rq * rq) / (4.0 * uKnee + 1e-4);
+  float w = max(rq, br - uThreshold) / max(br, 1e-4);
+  gl_FragColor = vec4(c * w, 1.0);
+}
+`;
+
+const DOWN_FS = /* glsl */ `
+uniform sampler2D tSrc;
+uniform vec2 uTexel;
+varying vec2 vUv;
+void main() {
+  vec2 h = uTexel;
+  vec3 s = texture2D(tSrc, vUv).rgb * 4.0;
+  s += texture2D(tSrc, vUv - h).rgb;
+  s += texture2D(tSrc, vUv + h).rgb;
+  s += texture2D(tSrc, vUv + vec2(h.x, -h.y)).rgb;
+  s += texture2D(tSrc, vUv - vec2(h.x, -h.y)).rgb;
+  gl_FragColor = vec4(s * 0.125, 1.0);
+}
+`;
+
+const UP_FS = /* glsl */ `
+uniform sampler2D tSrc;
+uniform sampler2D tBase;
+uniform vec2 uTexel;
+uniform float uRadius;
+uniform float uBaseAmt;
+varying vec2 vUv;
+void main() {
+  vec2 h = uTexel * uRadius;
+  vec3 s = texture2D(tSrc, vUv + vec2(-2.0 * h.x, 0.0)).rgb;
+  s += texture2D(tSrc, vUv + vec2(-h.x, h.y)).rgb * 2.0;
+  s += texture2D(tSrc, vUv + vec2(0.0, 2.0 * h.y)).rgb;
+  s += texture2D(tSrc, vUv + vec2(h.x, h.y)).rgb * 2.0;
+  s += texture2D(tSrc, vUv + vec2(2.0 * h.x, 0.0)).rgb;
+  s += texture2D(tSrc, vUv + vec2(h.x, -h.y)).rgb * 2.0;
+  s += texture2D(tSrc, vUv + vec2(0.0, -2.0 * h.y)).rgb;
+  s += texture2D(tSrc, vUv + vec2(-h.x, -h.y)).rgb * 2.0;
+  s /= 12.0;
+  gl_FragColor = vec4(s + texture2D(tBase, vUv).rgb * uBaseAmt, 1.0);
+}
+`;
+
+// Screen-space light shafts: march towards the light, collect glow that
+// is not blocked by geometry (geometry writes alpha = 1 into the scene).
+const RAYS_FS = /* glsl */ `
+uniform sampler2D tScene;
+uniform vec2 uLight;
+uniform float uAspect;
+uniform float uSpread;
+uniform float uDecay;
+varying vec2 vUv;
+void main() {
+  vec2 uv = vUv;
+  vec2 delta = (uv - uLight) * (0.92 / float(RAY_SAMPLES));
+  vec2 c = uv;
+  float illum = 1.0;
+  float acc = 0.0;
+  float jitter = fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
+  c -= delta * jitter;
+  for (int i = 0; i < RAY_SAMPLES; i++) {
+    c -= delta;
+    float occ = texture2D(tScene, c).a;
+    vec2 d = (c - uLight) * vec2(uAspect, 1.0);
+    float g = exp(-dot(d, d) * uSpread);
+    acc += g * (1.0 - occ) * illum;
+    illum *= uDecay;
+  }
+  gl_FragColor = vec4(vec3(acc / float(RAY_SAMPLES)), 1.0);
+}
+`;
+
+const FINAL_FS = /* glsl */ `
+uniform sampler2D tScene;
+uniform sampler2D tBloom;
+uniform sampler2D tRays;
+uniform float uBloomStr;
+uniform float uRayStr;
+uniform vec3 uRayCol;
+uniform float uExposure;
+uniform float uTime;
+uniform vec2 uRes;
+uniform float uGrain;
+varying vec2 vUv;
+float acesFit(float x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+// hue-preserving tone map: wine stays wine instead of drifting to orange;
+// only the brightest highlights are allowed to soften towards white-gold
+vec3 toneMap(vec3 c) {
+  float m = max(max(c.r, c.g), c.b);
+  float tm = acesFit(m);
+  vec3 col = c * (tm / max(m, 1e-5));
+  float w = smoothstep(1.0, 7.0, m);
+  return mix(col, vec3(tm), w * 0.55);
+}
+vec3 toSRGB(vec3 c) {
+  vec3 lo = c * 12.92;
+  vec3 hi = 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055;
+  return mix(lo, hi, step(vec3(0.0031308), c));
+}
+void main() {
+  vec2 uv = vUv;
+  vec2 dc = uv - 0.5;
+  float r2 = dot(dc, dc);
+  vec2 ca = dc * r2 * 0.012;
+  vec3 col;
+  col.r = texture2D(tScene, uv + ca).r;
+  col.g = texture2D(tScene, uv).g;
+  col.b = texture2D(tScene, uv - ca).b;
+  float geo = texture2D(tScene, uv).a;
+  col += texture2D(tBloom, uv).rgb * uBloomStr;
+  col += uRayCol * texture2D(tRays, uv).r * uRayStr * (1.0 - 0.7 * geo);
+  col *= uExposure;
+  col = toneMap(col);
+  float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col = mix(col, col * vec3(1.04, 0.95, 1.06), (1.0 - l) * 0.45);
+  float vig = 1.0 - smoothstep(0.35, 1.05, length(dc * vec2(uRes.x / uRes.y, 1.0) * 1.15));
+  col *= mix(0.55, 1.0, vig);
+  col = toSRGB(col);
+  float g = fract(sin(dot(uv * uRes + fract(uTime * 7.13) * 91.7, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  col += g * uGrain;
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+// ════════ geometry.js ════════
+// ─────────────────────────────────────────────────────────────
+//  Procedural geometry — pure JS, returns typed arrays.
+// ─────────────────────────────────────────────────────────────
+
+const TAU = Math.PI * 2;
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = (e0, e1, x) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// One petal: a strip, u along the length (denser towards the tip), v across.
+function petalStrip(segU, segV) {
+  const pos = [];
+  const idx = [];
+  for (let i = 0; i <= segU; i++) {
+    const x = i / segU;
+    const u = 1 - Math.pow(1 - x, 1.35);
+    for (let j = 0; j <= segV; j++) pos.push(u, (j / segV) * 2 - 1, 0);
+  }
+  const row = segV + 1;
+  for (let i = 0; i < segU; i++) {
+    for (let j = 0; j < segV; j++) {
+      const a = i * row + j;
+      const b = (i + 1) * row + j;
+      const c = b + 1;
+      const d = a + 1;
+      idx.push(a, d, b, d, c, b); // front face = inner/upper side of the petal
+    }
+  }
+  return { position: new Float32Array(pos), index: new Uint16Array(idx) };
+}
+
+// Hundreds of ray florets in a golden-angle spiral, centre → rim.
+function petalLayout(count, seed) {
+  const rnd = rng(seed);
+  const A = new Float32Array(count * 4);
+  const B = new Float32Array(count * 4);
+  const C = new Float32Array(count * 4);
+  const P = new Float32Array(count * 4);
+  const lop = rnd() * TAU; // a little natural lopsidedness
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count;
+    const az = i * GOLDEN + (rnd() - 0.5) * 0.3;
+    const lopF = Math.cos(az - lop);
+    const r0 = 0.012 + 0.17 * Math.sqrt(t);
+    const L = (0.18 + 1.12 * Math.pow(t, 0.8)) * (0.86 + rnd() * 0.28) * (1 + 0.06 * lopF * t);
+    const W = (0.055 + 0.035 * t) * (0.8 + rnd() * 0.4);
+    const pitch = 1.4 - 1.55 * Math.pow(t, 0.9) + (rnd() - 0.5) * 0.16 - 0.05 * lopF * t;
+    let curl = 1.9 - 2.9 * Math.pow(t, 0.75) + (rnd() - 0.5) * 0.5;
+    let hook = t > 0.45 ? (rnd() - 0.35) * 1.3 * smooth(0.45, 1.0, t) : 0;
+    const twist = (rnd() - 0.5) * 1.2 * (0.3 + t);
+    const cup = (2.4 - 1.0 * t) * (0.85 + rnd() * 0.3);
+    const y0 = -0.045 * t;
+    const roll = (rnd() - 0.5) * 0.5 * (0.2 + t);
+    if (t > 0.5 && rnd() < 0.06) {
+      curl -= 0.4 + rnd() * 0.5;
+      hook += (rnd() - 0.5) * 0.8;
+    }
+    const layer = Math.floor(t * 8) / 8;
+    const start = Math.max(0, 0.62 * (0.65 * t + 0.35 * layer) + (rnd() - 0.5) * 0.05);
+    const dur = 0.26 + 0.18 * t + rnd() * 0.08;
+    const s = rnd();
+    const tint = clamp(0.5 + (rnd() - 0.5) * 0.9 - 0.25 * t, 0, 1);
+    A.set([L, W, pitch, curl], i * 4);
+    B.set([hook, twist, r0, cup], i * 4);
+    C.set([start, dur, s, tint], i * 4);
+    P.set([az, t, y0, roll], i * 4);
+  }
+  return { count, aShapeA: A, aShapeB: B, aAnim: C, aPlace: P };
+}
+
+// Green bracts that hold the bud and fold back when it opens.
+function bractLayout(count, seed) {
+  const rnd = rng(seed);
+  const A = new Float32Array(count * 4);
+  const B = new Float32Array(count * 4);
+  const C = new Float32Array(count * 4);
+  const P = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count;
+    const az = i * GOLDEN + (rnd() - 0.5) * 0.2;
+    A.set([0.15 + rnd() * 0.04, 0.075 + rnd() * 0.02, -1.05 + rnd() * 0.25, 0.7 + rnd() * 0.3], i * 4);
+    B.set([0, (rnd() - 0.5) * 0.4, 0.115 + rnd() * 0.02, 1.3], i * 4);
+    C.set([t * 0.25, 0.45, rnd(), 0], i * 4);
+    P.set([az, 0.5 + t * 0.5, -0.06 - rnd() * 0.02, (rnd() - 0.5) * 0.2], i * 4);
+  }
+  return { count, aShapeA: A, aShapeB: B, aAnim: C, aPlace: P };
+}
+
+// Catmull-Rom curve with arc-length parameterisation.
+function stemCurve(pts) {
+  const n = pts.length;
+  const P = (i) => {
+    if (i < 0) return pts[0].map((v, k) => 2 * v - pts[1][k]);
+    if (i > n - 1) return pts[n - 1].map((v, k) => 2 * v - pts[n - 2][k]);
+    return pts[i];
+  };
+  const raw = (s) => {
+    const i = Math.min(Math.floor(s), n - 2);
+    const f = s - i;
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+    const f2 = f * f, f3 = f2 * f;
+    return [0, 1, 2].map((k) =>
+      0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * f + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * f2 +
+        (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * f3));
+  };
+  const N = 600;
+  const S = new Float32Array(N + 1);
+  const Lc = new Float32Array(N + 1);
+  let prev = raw(0);
+  let len = 0;
+  for (let k = 0; k <= N; k++) {
+    const s = (k / N) * (n - 1);
+    const p = raw(s);
+    if (k > 0) len += Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]);
+    S[k] = s;
+    Lc[k] = len;
+    prev = p;
+  }
+  const pointAt = (t) => {
+    const target = clamp(t, 0, 1) * len;
+    let lo = 0, hi = N;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (Lc[mid] < target) lo = mid; else hi = mid;
+    }
+    const span = Lc[hi] - Lc[lo] || 1;
+    const f = (target - Lc[lo]) / span;
+    return raw(lerp(S[lo], S[hi], f));
+  };
+  const tangentAt = (t) => {
+    const a = pointAt(Math.max(0, t - 0.002));
+    const b = pointAt(Math.min(1, t + 0.002));
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const l = Math.hypot(d[0], d[1], d[2]) || 1;
+    return [d[0] / l, d[1] / l, d[2] / l];
+  };
+  return { pointAt, tangentAt, length: len };
+}
+
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const norm = (a) => {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1;
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+
+// Tube along the stem curve (parallel-transport frames, no twisting).
+function stemTube(curve, segs, radial, radiusAt) {
+  const pos = [], nrm = [], uv = [], cen = [], idx = [];
+  let T = curve.tangentAt(0);
+  let Nv = norm(Math.abs(T[1]) < 0.9 ? cross(T, [0, 1, 0]) : cross(T, [1, 0, 0]));
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const c = curve.pointAt(t);
+    T = curve.tangentAt(t);
+    Nv = norm([Nv[0] - T[0] * dot(Nv, T), Nv[1] - T[1] * dot(Nv, T), Nv[2] - T[2] * dot(Nv, T)]);
+    const Bv = cross(T, Nv);
+    const r = radiusAt(t);
+    for (let j = 0; j <= radial; j++) {
+      const a = (j / radial) * TAU;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const n = [Nv[0] * ca + Bv[0] * sa, Nv[1] * ca + Bv[1] * sa, Nv[2] * ca + Bv[2] * sa];
+      pos.push(c[0] + n[0] * r, c[1] + n[1] * r, c[2] + n[2] * r);
+      nrm.push(n[0], n[1], n[2]);
+      uv.push(t, j / radial);
+      cen.push(c[0], c[1], c[2]);
+    }
+  }
+  const row = radial + 1;
+  for (let i = 0; i < segs; i++) {
+    for (let j = 0; j < radial; j++) {
+      const a = i * row + j, b = a + row;
+      idx.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  return {
+    position: new Float32Array(pos), normal: new Float32Array(nrm), uv: new Float32Array(uv),
+    aCenter: new Float32Array(cen), index: new Uint16Array(idx),
+  };
+}
+
+function leafGrid(segX, segY) {
+  const pos = [], idx = [];
+  for (let i = 0; i <= segX; i++) {
+    for (let j = 0; j <= segY; j++) pos.push(i / segX, (j / segY) * 2 - 1, 0);
+  }
+  const row = segY + 1;
+  for (let i = 0; i < segX; i++) {
+    for (let j = 0; j < segY; j++) {
+      const a = i * row + j, b = a + row;
+      idx.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  return { position: new Float32Array(pos), index: new Uint16Array(idx) };
+}
+
+function leafLayout(curve, seed) {
+  const rnd = rng(seed);
+  // [node t, length, elevation, curl, fold, azimuth]
+  const spec = [
+    [0.16, 0.95, 0.42, 1.5, 0.26, 0.25],
+    [0.3, 0.88, 0.48, 1.45, 0.25, 3.05],
+    [0.44, 0.78, 0.55, 1.35, 0.24, 0.6],
+    [0.57, 0.66, 0.62, 1.25, 0.24, 3.55],
+    [0.69, 0.52, 0.7, 1.1, 0.23, -0.25],
+    [0.79, 0.36, 0.8, 0.95, 0.22, 2.55],
+  ];
+  const n = spec.length;
+  const Nd = new Float32Array(n * 4), A = new Float32Array(n * 4), B = new Float32Array(n * 4);
+  spec.forEach(([t, len, el, curl, fold, az], i) => {
+    const c = curve.pointAt(t);
+    const dir = [Math.cos(az), 0, -Math.sin(az)];
+    Nd.set([c[0] + dir[0] * 0.02, c[1], c[2] + dir[2] * 0.02, t], i * 4);
+    A.set([az + (rnd() - 0.5) * 0.2, el + (rnd() - 0.5) * 0.1, len, 0.3], i * 4);
+    B.set([curl + (rnd() - 0.5) * 0.2, fold, rnd(), (rnd() - 0.5) * 0.5], i * 4);
+  });
+  return { count: n, aNode: Nd, aLeafA: A, aLeafB: B };
+}
+
+function ellipsoid(rx, ry, rz, ws, hs) {
+  const pos = [], nrm = [], idx = [];
+  for (let i = 0; i <= hs; i++) {
+    const th = (i / hs) * Math.PI;
+    for (let j = 0; j <= ws; j++) {
+      const ph = (j / ws) * TAU;
+      const x = rx * Math.sin(th) * Math.cos(ph);
+      const y = ry * Math.cos(th);
+      const z = rz * Math.sin(th) * Math.sin(ph);
+      pos.push(x, y, z);
+      const n = norm([x / (rx * rx), y / (ry * ry), z / (rz * rz)]);
+      nrm.push(n[0], n[1], n[2]);
+    }
+  }
+  const row = ws + 1;
+  for (let i = 0; i < hs; i++) {
+    for (let j = 0; j < ws; j++) {
+      const a = i * row + j, b = a + row;
+      idx.push(a, a + 1, b, a + 1, b + 1, b);
+    }
+  }
+  return { position: new Float32Array(pos), normal: new Float32Array(nrm), index: new Uint16Array(idx) };
+}
+
+// Golden dust: a halo around the flower, deep bokeh dust, motes rising along the stem.
+function particleLayout(count, seed) {
+  const rnd = rng(seed);
+  const pos = new Float32Array(count * 3);
+  const dat = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const g = rnd();
+    let r, h, size, speed, group;
+    if (g < 0.6) {
+      r = 0.8 + Math.pow(rnd(), 0.7) * 2.6;
+      h = -0.9 + rnd() * 2.3;
+      size = 0.8 + rnd() * 1.6;
+      speed = (0.08 + rnd() * 0.12) * (rnd() < 0.85 ? 1 : -1);
+      group = 0;
+    } else if (g < 0.84) {
+      r = 3.5 + Math.pow(rnd(), 0.8) * 12;
+      h = -7 + rnd() * 14;
+      size = 0.8 + rnd() * 2.2;
+      speed = 0.01 + rnd() * 0.03;
+      group = 1;
+    } else {
+      r = 0.15 + rnd() * 0.9;
+      h = rnd() * 5;
+      size = 0.6 + rnd() * 1.0;
+      speed = 0.05 + rnd() * 0.1;
+      group = 2;
+    }
+    pos.set([r, rnd() * TAU, h], i * 3);
+    dat.set([size, speed, group, rnd() * TAU], i * 4);
+  }
+  return { count, position: pos, aData: dat };
+}
+
+// ════════ shared.js ════════
+// ─────────────────────────────────────────────────────────────
+//  Palette, choreography (data), camera and per-frame uniform logic.
+//  Engine-agnostic: plain arrays & numbers, shared by app and tests.
+// ─────────────────────────────────────────────────────────────
+
+function lin(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+    c /= 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+}
+const mulv = (v, s) => [v[0] * s, v[1] * s, v[2] * s];
+const nrm3 = (v) => {
+  const l = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+
+const PAL = {
+  // petals — wine, burgundy, damson
+  c0: '#090105', c1: '#40051a', c2: '#6e1030',
+  p1: '#320826', p2: '#541640',
+  u1: '#1c040c', u2: '#4a1428',
+  // greens, kept very dark so the bloom leads
+  b0: '#050c07', b1: '#10291a', b2: '#1f3f24', bu1: '#14231a', bu2: '#25392b',
+  stemA: '#0c1d10', stemB: '#1a3420', stemTop: '#2c1020',
+  leafTop: '#11291a', leafBot: '#2b3b2e', leafVein: '#2f4d30',
+  recept: '#13281a',
+  // light
+  key: '#ffe0c8', rim: '#a35cff', amb: '#170a17', core: '#ffae5c', back: '#ffc080',
+  gold: '#ffc27a', goldA: '#ffd08a', goldB: '#ff9f4a',
+  bgWine: '#4a0820', bgViolet: '#3a1466', rays: '#e8a274',
+};
+
+// ───────────── tiny column-major mat4 helpers ─────────────
+const M4 = {
+  mul(a, b) {
+    const o = new Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  },
+  rotX(a) { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; },
+  rotY(a) { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; },
+  rotZ(a) { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; },
+  trs(p, s) { return [s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, p[0], p[1], p[2], 1]; },
+  point(m, p) {
+    const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+    return [
+      (m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w,
+      (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w,
+      (m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]) / w,
+    ];
+  },
+  clip(m, p) {
+    return [0, 1, 2, 3].map((r) => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r]);
+  },
+};
+
+// ───────────── the plant ─────────────
+const STEM_PTS = [
+  [0.1, -4.7, 0.05], [-0.05, -3.5, 0.1], [0.07, -2.3, -0.02], [-0.02, -1.2, -0.06], [0.0, -0.5, -0.03], [0.0, -0.06, 0.02],
+];
+const CURVE = stemCurve(STEM_PTS);
+const LIGHT_POS = [0.35, 1.25, -9.0];
+
+function headMatrix(t, breath) {
+  const top = CURVE.pointAt(1);
+  const s = 1 + 0.006 * Math.sin(t * 1.1) * breath;
+  const m = M4.mul(M4.trs([top[0], top[1] + 0.05, top[2]], s), M4.mul(M4.rotZ(-0.07), M4.mul(M4.rotX(0.3), M4.rotY(0.6))));
+  return m;
+}
+
+// ───────────── choreography (seconds) ─────────────
+const INIT = {
+  exposure: 0, partAppear: 0, orbit: 0.12, gather: 0, glow: 0, glowSize: 0.35, rays: 0,
+  stem: 0, stemGlow: 0, bud: 0, bloom: 0, core: 0, breath: 0, sweep: -2.4, sweepAmt: 0,
+  camR: 24, camAz: -0.5, camEl: 0.1, tgtY: -1.0, fov: 32, lens: 0, idle: 0, bloomStr: 0.55,
+};
+
+// [start, duration, ease, props] — never two overlapping tweens on one property
+const TIMELINE = [
+  // 1 — DARKNESS: a far light, golden dust, the camera drifts in
+  [0.0, 6.6, 'sine.inOut', { camR: 5.8, camAz: -0.14, camEl: 0.0 }],
+  [0.2, 3.5, 'sine.inOut', { exposure: 1 }],
+  [0.4, 5.5, 'sine.inOut', { partAppear: 1 }],
+  [1.0, 4.5, 'sine.inOut', { glow: 0.5 }],
+  [1.0, 6.0, 'sine.inOut', { glowSize: 0.8 }],
+  // 2 — THE BEGINNING: the stem rises, the camera follows its glowing tip
+  [2.6, 2.4, 'sine.inOut', { tgtY: -3.9 }],
+  [3.9, 0.8, 'sine.out', { stemGlow: 1 }],
+  [4.0, 4.6, 'power1.inOut', { stem: 1.04 }],
+  [5.0, 3.2, 'power1.inOut', { tgtY: -0.55 }],
+  [7.6, 1.6, 'sine.out', { bud: 1 }],
+  [8.2, 1.2, 'sine.inOut', { stemGlow: 0 }],
+  // 3 — BLOOM
+  [8.6, 2.6, 'sine.inOut', { core: 1 }],
+  [8.9, 7.4, 'power1.inOut', { bloom: 1.12 }],
+  [8.4, 8.0, 'sine.inOut', { camR: 6.2, camAz: 0.22, camEl: 0.34 }],
+  [8.4, 6.0, 'sine.inOut', { tgtY: 0.02 }],
+  [9.5, 6.0, 'sine.inOut', { glow: 0.8, rays: 1, bloomStr: 0.8 }],
+  // 4 — THE LIGHT
+  [14.8, 4.5, 'sine.inOut', { orbit: 1, gather: 1 }],
+  [15.0, 3.0, 'sine.inOut', { breath: 1 }],
+  [15.8, 0.8, 'sine.out', { sweepAmt: 1 }],
+  [15.8, 3.6, 'sine.inOut', { sweep: 2.4 }],
+  [16.2, 3.0, 'sine.inOut', { core: 1.3 }],
+  [16.4, 3.4, 'sine.inOut', { camR: 4.8, camAz: 0.36, camEl: 0.46 }],
+  [19.0, 1.0, 'sine.inOut', { sweepAmt: 0 }],
+  // 5 — THE MESSAGE
+  [19.8, 4.0, 'power2.inOut', { camR: 7.2, camEl: 0.34, lens: 1 }],
+  [19.8, 4.0, 'sine.inOut', { rays: 0.75, glow: 0.72 }],
+  [20.2, 4.0, 'sine.inOut', { idle: 1 }],
+];
+const CUES = { bloom: 8.9, light: 15.8, message: 20.3, end: 24.2 };
+
+const EASE = {
+  none: (p) => p,
+  'sine.inOut': (p) => -(Math.cos(Math.PI * p) - 1) / 2,
+  'sine.out': (p) => Math.sin((p * Math.PI) / 2),
+  'power1.inOut': (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2),
+  'power2.inOut': (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+};
+
+// Deterministic evaluation of TIMELINE (used by tests and as a GSAP fallback).
+const SORTED = TIMELINE.slice().sort((a, b) => a[0] - b[0]);
+function evalTimeline(t, out) {
+  Object.assign(out, INIT);
+  const last = {};
+  for (const [st, d, e, props] of SORTED) {
+    for (const k in props) {
+      const from = k in last ? last[k] : INIT[k];
+      if (t >= st) out[k] = from + (props[k] - from) * EASE[e](Math.min(1, (t - st) / d));
+      last[k] = props[k];
+    }
+  }
+  return out;
+}
+
+// ───────────── camera ─────────────
+function cameraFromState(S, t, aspect, ptr) {
+  const fit = Math.max(1, 0.72 / aspect);
+  const r = S.camR * fit;
+  const az = S.camAz + S.idle * (0.12 * Math.sin(t * 0.13) + ptr[0] * 0.16);
+  const el = S.camEl + S.idle * (0.035 * Math.sin(t * 0.09 + 1.0) - ptr[1] * 0.07);
+  const target = [0, S.tgtY, 0];
+  const pos = [
+    target[0] + r * Math.cos(el) * Math.sin(az),
+    target[1] + r * Math.sin(el),
+    target[2] + r * Math.cos(el) * Math.cos(az),
+  ];
+  return { pos, target, fov: S.fov };
+}
+
+// ───────────── uniforms ─────────────
+function createUniforms() {
+  const u = (value) => ({ value });
+  const U = {
+    uTime: u(0), uBreath: u(0), uRipple: u(100), uRippleAmp: u(0.09),
+    uBloom: u(0), uBud: u(0), uBractOpen: u(0),
+    uKeyDir: u([0, 1, 0]), uKeyCol: u(mulv(lin(PAL.key), 0.55)),
+    uRimDir: u(nrm3([0.35, 0.55, -0.75])), uRimCol: u(mulv(lin(PAL.rim), 0.9)),
+    uAmb: u(lin(PAL.amb)),
+    uCorePos: u([0, 0.1, 0]), uCoreCol: u([0, 0, 0]),
+    uBackPos: u(LIGHT_POS.slice()), uBackCol: u([0, 0, 0]),
+    uGold: u(lin(PAL.gold)),
+    uSweepDir: u(nrm3([1, 0.25, 0.3])), uSweep: u(-2.4), uSweepAmt: u(0),
+    uBirthGlow: u(1), uTransAmt: u(1), uSpecAmt: u(1),
+    uGrow: u(0), uTip: u(CURVE.pointAt(0)), uStemGlow: u(0),
+    uAppear: u(0), uOrbit: u(0.12), uGather: u(0), uFocus: u(8), uPxScale: u(20), uPulse: u(0),
+    uCenter: u([0, 0, 0]),
+    uInvViewProj: u(new Array(16).fill(0)), uCamPos: u([0, 0, 10]),
+    uGlow: u(0), uGlowSize: u(0.35),
+    uCoreEmit: u(0),
+  };
+  return U;
+}
+
+const pick = (U, names) => Object.fromEntries(names.map((n) => [n, U[n]]));
+const LIGHT_NAMES = ['uKeyDir', 'uKeyCol', 'uRimDir', 'uRimCol', 'uAmb', 'uCorePos', 'uCoreCol', 'uBackPos', 'uBackCol', 'uGold'];
+
+function materialUniforms(U) {
+  const c = (hex) => ({ value: lin(hex) });
+  const petalBase = pick(U, [...LIGHT_NAMES, 'uTime', 'uBreath', 'uRipple', 'uRippleAmp', 'uSweepDir', 'uSweep', 'uSweepAmt', 'uBirthGlow', 'uTransAmt', 'uSpecAmt']);
+  return {
+    petal: {
+      ...petalBase, uClock: U.uBloom, uClock2: U.uBloom, uClosed: { value: [1.62, 0.14, 1.45] },
+      uC0: c(PAL.c0), uC1: c(PAL.c1), uC2: c(PAL.c2), uP1: c(PAL.p1), uP2: c(PAL.p2), uU1: c(PAL.u1), uU2: c(PAL.u2),
+    },
+    bract: {
+      ...petalBase, uClock: U.uBud, uClock2: U.uBractOpen, uClosed: { value: [1.05, 0.0, 1.1] }, uBirthGlow: { value: 0 },
+      uSweepAmt: { value: 0 }, uTransAmt: { value: 0.35 }, uSpecAmt: { value: 0.4 },
+      uC0: c(PAL.b0), uC1: c(PAL.b1), uC2: c(PAL.b2), uP1: c(PAL.b1), uP2: c(PAL.b2), uU1: c(PAL.bu1), uU2: c(PAL.bu2),
+    },
+    stem: {
+      ...pick(U, [...LIGHT_NAMES, 'uGrow', 'uTip', 'uStemGlow']),
+      uStemA: c(PAL.stemA), uStemB: c(PAL.stemB), uStemTop: c(PAL.stemTop),
+    },
+    leaf: {
+      ...pick(U, [...LIGHT_NAMES, 'uTime', 'uGrow', 'uBreath']),
+      uLeafTop: c(PAL.leafTop), uLeafBot: c(PAL.leafBot), uLeafVein: c(PAL.leafVein),
+    },
+    recept: { ...pick(U, LIGHT_NAMES), uAlbedo: c(PAL.recept), uEmit: c(PAL.core), uEmitAmt: { value: 0 } },
+    core: { ...pick(U, LIGHT_NAMES), uAlbedo: { value: [0, 0, 0] }, uEmit: { value: mulv(lin(PAL.core), 1.0) }, uEmitAmt: U.uCoreEmit },
+    particles: {
+      ...pick(U, ['uTime', 'uAppear', 'uOrbit', 'uGather', 'uFocus', 'uPxScale', 'uPulse', 'uCenter']),
+      uGoldA: { value: mulv(lin(PAL.goldA), 1.0) }, uGoldB: { value: mulv(lin(PAL.goldB), 0.9) },
+    },
+    bg: {
+      ...pick(U, ['uInvViewProj', 'uCamPos', 'uGlow', 'uGlowSize', 'uTime', 'uGold']),
+      uLightPos: { value: LIGHT_POS.slice() }, uWine: c(PAL.bgWine), uViolet: c(PAL.bgViolet),
+    },
+  };
+}
+
+// Per-frame: state → uniform values.  env = { camPos, invViewProj, head, ripple, pulse, focus, pxScale }
+function updateUniforms(U, S, t, env) {
+  U.uTime.value = t;
+  U.uBreath.value = S.breath;
+  U.uBloom.value = S.bloom;
+  U.uBud.value = S.bud;
+  U.uBractOpen.value = Math.min(1.2, S.bloom * 3.0);
+  U.uRipple.value = env.ripple;
+
+  const kaz = -0.9 + 0.35 * Math.sin(t * 0.11);
+  const kel = 0.82 + 0.08 * Math.sin(t * 0.07 + 2.0);
+  U.uKeyDir.value = [Math.sin(kaz) * Math.cos(kel), Math.sin(kel), Math.cos(kaz) * Math.cos(kel)];
+
+  const head = env.head;
+  U.uCorePos.value = M4.point(head, [0, 0.1, 0]);
+  U.uCoreCol.value = mulv(lin(PAL.core), S.core * 1.2);
+  U.uBackCol.value = mulv(lin(PAL.back), S.glow * 1.2);
+  U.uCoreEmit.value = S.core * 2.2 + env.pulse * 2.0;
+
+  // after the opening, the light keeps sweeping slowly across the bloom
+  let sweep = S.sweep, sweepAmt = S.sweepAmt;
+  if (S.idle > 0.01) {
+    const period = 9.0;
+    const ph = ((t % period) + period) % period;
+    const k = Math.min(1, ph / 4.2);
+    sweep = -2.4 + 4.8 * EASE['sine.inOut'](k);
+    sweepAmt = Math.max(sweepAmt, S.idle * 0.85 * Math.sin(Math.PI * k) * (ph < 4.2 ? 1 : 0));
+  }
+  U.uSweep.value = sweep;
+  U.uSweepAmt.value = sweepAmt;
+
+  U.uGrow.value = S.stem;
+  U.uTip.value = CURVE.pointAt(Math.min(S.stem, 1));
+  U.uStemGlow.value = S.stemGlow;
+
+  U.uAppear.value = S.partAppear;
+  U.uOrbit.value = S.orbit;
+  U.uGather.value = S.gather;
+  U.uFocus.value = env.focus;
+  U.uPxScale.value = env.pxScale;
+  U.uPulse.value = env.pulse;
+  U.uCenter.value = M4.point(head, [0, 0.15, 0]);
+
+  U.uInvViewProj.value = env.invViewProj;
+  U.uCamPos.value = env.camPos;
+  U.uGlow.value = S.glow;
+  U.uGlowSize.value = S.glowSize;
+}
+
+// ════════ music.js ════════
+// ─────────────────────────────────────────────────────────────
+//  A small generative score (Web Audio, nothing downloaded):
+//  slow pads in D minor (i–VI–III–VII) and music-box chimes.
+// ─────────────────────────────────────────────────────────────
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const CHORDS = [
+  [50, 57, 60, 64, 65], // Dm9
+  [46, 53, 57, 60, 62], // B♭maj9
+  [41, 57, 60, 64, 67], // Fmaj9
+  [48, 55, 62, 64, 67], // C(add9)
+];
+const BELLS = [74, 77, 79, 81, 84, 86, 89];
+
+class Score {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+    this.level = 1.7;
+    this.timer = null;
+  }
+
+  start() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!this.ctx) {
+        this.ctx = new AC();
+        this.build();
+      }
+      if (this.ctx.resume) this.ctx.resume();
+      this.begin();
+    } catch (e) {
+      this.ctx = null;
+    }
+  }
+
+  build() {
+    const ctx = this.ctx;
+    this.master = ctx.createGain();
+    this.master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -10;
+    comp.knee.value = 10;
+    comp.ratio.value = 2.5;
+    comp.attack.value = 0.01;
+    comp.release.value = 0.4;
+    this.master.connect(comp);
+    comp.connect(ctx.destination);
+    this.verb = ctx.createConvolver();
+    this.verb.buffer = this.impulse(5.2);
+    const wet = ctx.createGain();
+    wet.gain.value = 0.85;
+    this.verb.connect(wet);
+    wet.connect(this.master);
+  }
+
+  impulse(sec) {
+    const ctx = this.ctx;
+    const rate = ctx.sampleRate;
+    const n = Math.floor(sec * rate);
+    const buf = ctx.createBuffer(2, n, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      let lp = 0;
+      const pre = Math.floor(rate * 0.018);
+      for (let i = 0; i < n; i++) {
+        const t = i / n;
+        lp += (Math.random() * 2 - 1 - lp) * (0.75 - 0.6 * t);
+        d[i] = i < pre ? 0 : lp * Math.pow(1 - t, 2.4);
+      }
+    }
+    return buf;
+  }
+
+  // a fresh bus per run, so a replay can fade the old one away cleanly
+  begin() {
+    const ctx = this.ctx;
+    this.stopScheduler();
+    if (this.bus) {
+      const oldBus = this.bus;
+      const oldSend = this.send;
+      oldBus.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+      oldSend.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+      setTimeout(() => {
+        oldBus.disconnect();
+        oldSend.disconnect();
+      }, 2500);
+    }
+    const bus = (this.bus = ctx.createGain());
+    bus.gain.value = 1;
+    bus.connect(this.master);
+    const dry = (this.dry = ctx.createGain());
+    dry.gain.value = 0.55;
+    dry.connect(bus);
+    // the reverb is shared; each run has its own send so it can be faded too
+    const send = (this.send = ctx.createGain());
+    send.gain.value = 1;
+    send.connect(this.verb);
+    this.padF = ctx.createBiquadFilter();
+    this.padF.type = 'lowpass';
+    this.padF.frequency.value = 650;
+    this.padF.Q.value = 0.5;
+    const padOut = ctx.createGain();
+    padOut.gain.value = 1;
+    this.padF.connect(padOut);
+    padOut.connect(dry);
+    const padSend = ctx.createGain();
+    padSend.gain.value = 0.45;
+    padOut.connect(padSend);
+    padSend.connect(send);
+
+    const now = ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(this.master.gain.value, now);
+    this.master.gain.linearRampToValueAtTime(this.muted ? 0 : this.level, now + 3.5);
+    this.t0 = now + 0.15;
+    this.nextChord = this.t0;
+    this.chordIdx = 0;
+    this.nextBell = this.t0 + 2.2;
+    this.phase = 'dark';
+    this.timer = setInterval(() => this.tick(), 200);
+    this.tick();
+  }
+
+  stopScheduler() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+  }
+
+  stop(fade = 1.0) {
+    if (!this.ctx) return;
+    this.stopScheduler();
+    if (this.send) this.send.gain.setTargetAtTime(0, this.ctx.currentTime, fade / 3);
+    if (this.bus) this.bus.gain.setTargetAtTime(0, this.ctx.currentTime, fade / 3);
+  }
+
+  tick() {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const horizon = ctx.currentTime + 1.2;
+    while (this.nextChord < horizon) {
+      const ch = CHORDS[this.chordIdx % CHORDS.length];
+      ch.forEach((m, i) => this.pad(m, this.nextChord + i * 0.05, 7.0, i === 0 ? 0.028 : 0.019));
+      this.chordIdx++;
+      this.nextChord += 7.0;
+    }
+    while (this.nextBell < horizon) {
+      const m = BELLS[Math.floor(Math.random() * BELLS.length)];
+      this.bell(m, this.nextBell, 0.045 + Math.random() * 0.03, Math.random() * 1.2 - 0.6);
+      const gap = this.phase === 'bloom' ? 0.9 + Math.random() * 1.2 : this.phase === 'dark' ? 2.6 + Math.random() * 2.4 : 3.2 + Math.random() * 3.6;
+      this.nextBell += gap;
+    }
+  }
+
+  pad(midi, t0, dur, gain) {
+    const ctx = this.ctx;
+    const f = mtof(midi);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + 2.8);
+    g.gain.setValueAtTime(gain, t0 + dur);
+    g.gain.linearRampToValueAtTime(0, t0 + dur + 3.6);
+    g.connect(this.padF);
+    const end = t0 + dur + 3.8;
+    for (const c of [-7, 7]) {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.value = f;
+      o.detune.value = c + (Math.random() - 0.5) * 4;
+      o.connect(g);
+      o.start(t0);
+      o.stop(end);
+    }
+    if (midi < 52) {
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = f;
+      const sg = ctx.createGain();
+      sg.gain.value = 1.6;
+      o.connect(sg);
+      sg.connect(g);
+      o.start(t0);
+      o.stop(end);
+    }
+  }
+
+  bell(midi, t0, gain, pan) {
+    const ctx = this.ctx;
+    const f = mtof(midi);
+    const out = ctx.createGain();
+    out.gain.value = gain;
+    let node = out;
+    if (ctx.createStereoPanner) {
+      const p = ctx.createStereoPanner();
+      p.pan.value = pan;
+      out.connect(p);
+      node = p;
+    }
+    node.connect(this.dry);
+    node.connect(this.send);
+    const parts = [[1, 1, 3.2], [2.0, 0.2, 1.6], [3.01, 0.1, 1.0], [4.17, 0.045, 0.6]];
+    for (const [ratio, amp, dec] of parts) {
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = f * ratio;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(amp, t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dec);
+      o.connect(g);
+      g.connect(out);
+      o.start(t0);
+      o.stop(t0 + dec + 0.05);
+    }
+  }
+
+  cue(name) {
+    const ctx = this.ctx;
+    if (!ctx || !this.padF) return;
+    const now = ctx.currentTime;
+    if (name === 'bloom') {
+      this.phase = 'bloom';
+      [74, 77, 81, 84, 86, 88].forEach((m, i) => this.bell(m, now + 0.1 + i * 0.22, 0.05, -0.5 + i * 0.2));
+      this.padF.frequency.setTargetAtTime(1500, now, 2.6);
+    } else if (name === 'light') {
+      this.padF.frequency.setTargetAtTime(1100, now, 3.0);
+    } else if (name === 'message') {
+      this.phase = 'calm';
+      this.padF.frequency.setTargetAtTime(800, now, 4.0);
+    } else if (name === 'love') {
+      [81, 86, 89].forEach((m, i) => this.bell(m, now + i * 0.03, 0.04, -0.3 + i * 0.3));
+    } else if (name === 'tap') {
+      this.bell(BELLS[Math.floor(Math.random() * BELLS.length)], now + 0.01, 0.05, Math.random() - 0.5);
+    }
+  }
+
+  setMuted(m) {
+    this.muted = m;
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setTargetAtTime(m ? 0 : this.level, now, 0.35);
+  }
+
+  suspend(on) {
+    if (!this.ctx) return;
+    try {
+      if (on) this.ctx.suspend(); else this.ctx.resume();
+    } catch (e) { /* ignore */ }
+  }
+}
+
+// ════════ main.js ════════
+// ─────────────────────────────────────────────────────────────
+//  NOVEMBER — a chrysanthemum for you
+//  Three.js scene, custom HDR pipeline (bloom + light shafts),
+//  GSAP choreography, message, replay.
+// ─────────────────────────────────────────────────────────────
+
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+window.__kpBooted = true;
+
+const $ = (s) => document.querySelector(s);
+const canvas = $('#scene');
+const introEl = $('#intro');
+const msgEl = $('#message');
+const msgInner = $('#message .msg-inner');
+const ctrlEl = $('#controls');
+const replayBtn = $('#replay');
+const soundBtn = $('#sound');
+
+let THREE;
+try {
+  THREE = await import(THREE_URL);
+} catch (err) {
+  if (window.__kpFallback) window.__kpFallback('three');
+  throw err;
+}
+if (window.__kpFallbackOn) throw new Error('fallback already active');
+const gsap = window.gsap || null;
+
+// ───────────── quality tiers ─────────────
+const MOBILE = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const Q = MOBILE
+  ? { petals: 560, segU: 18, segV: 4, dprMax: 1.75, dprMin: 0.8, msaa: 0, particles: 700, rays: 28 }
+  : { petals: 760, segU: 24, segV: 6, dprMax: 2.0, dprMin: 0.75, msaa: 4, particles: 1100, rays: 40 };
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' });
+} catch (err) {
+  if (window.__kpFallback) window.__kpFallback('webgl');
+  throw err;
+}
+renderer.setClearColor(0x000000, 0);
+const GL2 = renderer.capabilities.isWebGL2;
+const FLOAT_RT = GL2 && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
+const RT_TYPE = FLOAT_RT ? THREE.HalfFloatType : THREE.UnsignedByteType;
+const MSAA = FLOAT_RT ? Q.msaa : 0;
+let dprCeil = Math.min(window.devicePixelRatio || 1, Q.dprMax);
+let dpr = dprCeil;
+
+// ───────────── scene ─────────────
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 200);
+const U = createUniforms();
+const MU = materialUniforms(U);
+
+function makeGeo(attrs, index, instances) {
+  const g = instances ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry();
+  for (const name in attrs) {
+    const [arr, size, inst] = attrs[name];
+    g.setAttribute(name, inst ? new THREE.InstancedBufferAttribute(arr, size) : new THREE.BufferAttribute(arr, size));
+  }
+  if (index) g.setIndex(new THREE.BufferAttribute(index, 1));
+  if (instances) g.instanceCount = instances;
+  return g;
+}
+function makeMat(vs, fs, uniforms, extra) {
+  return new THREE.ShaderMaterial(Object.assign({ vertexShader: vs, fragmentShader: fs, uniforms, extensions: { derivatives: true } }, extra || {}));
+}
+function addMesh(geo, mat, parent, order) {
+  const m = new THREE.Mesh(geo, mat);
+  m.frustumCulled = false;
+  if (order !== undefined) m.renderOrder = order;
+  parent.add(m);
+  return m;
+}
+
+const triGeo = new THREE.BufferGeometry();
+triGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+triGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2));
+
+// background: darkness, a far light, drifting haze
+addMesh(triGeo, makeMat(BG_VS, BG_FS, MU.bg, { depthTest: false, depthWrite: false }), scene, -10);
+
+// flower head
+const head = new THREE.Group();
+head.matrixAutoUpdate = false;
+scene.add(head);
+
+const strip = petalStrip(Q.segU, Q.segV);
+const lay = petalLayout(Q.petals, 1107);
+addMesh(makeGeo({
+  position: [strip.position, 3], aShapeA: [lay.aShapeA, 4, 1], aShapeB: [lay.aShapeB, 4, 1],
+  aAnim: [lay.aAnim, 4, 1], aPlace: [lay.aPlace, 4, 1],
+}, strip.index, lay.count), makeMat(PETAL_VS, PETAL_FS, MU.petal, { side: THREE.DoubleSide }), head);
+
+const bStrip = petalStrip(10, 4);
+const bLay = bractLayout(18, 51);
+addMesh(makeGeo({
+  position: [bStrip.position, 3], aShapeA: [bLay.aShapeA, 4, 1], aShapeB: [bLay.aShapeB, 4, 1],
+  aAnim: [bLay.aAnim, 4, 1], aPlace: [bLay.aPlace, 4, 1],
+}, bStrip.index, bLay.count), makeMat(PETAL_VS, PETAL_FS, MU.bract, { side: THREE.DoubleSide }), head);
+
+const rc = ellipsoid(0.17, 0.085, 0.17, 28, 14);
+const recept = addMesh(makeGeo({ position: [rc.position, 3], normal: [rc.normal, 3] }, rc.index), makeMat(SOLID_VS, SOLID_FS, MU.recept), head);
+recept.position.y = -0.035;
+const cc = ellipsoid(0.062, 0.05, 0.062, 20, 10);
+const core = addMesh(makeGeo({ position: [cc.position, 3], normal: [cc.normal, 3] }, cc.index), makeMat(SOLID_VS, SOLID_FS, MU.core), head);
+core.position.y = 0.06;
+
+// stem & leaves
+const st = stemTube(CURVE, 160, 10, (t) => 0.036 - 0.012 * t + 0.012 * Math.pow(Math.max(0, (t - 0.94) / 0.06), 2));
+addMesh(makeGeo({ position: [st.position, 3], normal: [st.normal, 3], uv: [st.uv, 2], aCenter: [st.aCenter, 3] }, st.index),
+  makeMat(STEM_VS, STEM_FS, MU.stem), scene);
+const lg = leafGrid(24, 8);
+const ll = leafLayout(CURVE, 77);
+addMesh(makeGeo({ position: [lg.position, 3], aNode: [ll.aNode, 4, 1], aLeafA: [ll.aLeafA, 4, 1], aLeafB: [ll.aLeafB, 4, 1] }, lg.index, ll.count),
+  makeMat(LEAF_VS, LEAF_FS, MU.leaf, { side: THREE.DoubleSide, alphaToCoverage: MSAA > 0 }), scene);
+
+// golden dust (additive; leaves the alpha mask untouched)
+const pl = particleLayout(Q.particles, 909);
+const points = new THREE.Points(makeGeo({ position: [pl.position, 3], aData: [pl.aData, 4] }), makeMat(PART_VS, PART_FS, MU.particles, {
+  transparent: true, depthWrite: false, depthTest: true, blending: THREE.CustomBlending,
+  blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+  blendEquationAlpha: THREE.AddEquation, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+}));
+points.frustumCulled = false;
+scene.add(points);
+
+// ───────────── post pipeline ─────────────
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postMat = (fs, uniforms, defines) =>
+  new THREE.ShaderMaterial({ vertexShader: FS_VS, fragmentShader: fs, uniforms, defines: defines || {}, depthTest: false, depthWrite: false });
+const P = {
+  prefilter: postMat(PREFILTER_FS, { tSrc: { value: null }, uTexel: { value: [1, 1] }, uThreshold: { value: 0.85 }, uKnee: { value: 0.6 } }),
+  down: postMat(DOWN_FS, { tSrc: { value: null }, uTexel: { value: [1, 1] } }),
+  up: postMat(UP_FS, { tSrc: { value: null }, tBase: { value: null }, uTexel: { value: [1, 1] }, uRadius: { value: 1.0 }, uBaseAmt: { value: 1.0 } }),
+  rays: postMat(RAYS_FS, { tScene: { value: null }, uLight: { value: [0.5, 0.8] }, uAspect: { value: 1 }, uSpread: { value: 40 }, uDecay: { value: 0.975 } }, { RAY_SAMPLES: Q.rays }),
+  final: postMat(FINAL_FS, {
+    tScene: { value: null }, tBloom: { value: null }, tRays: { value: null }, uBloomStr: { value: 0.8 }, uRayStr: { value: 0 },
+    uRayCol: { value: lin(PAL.rays) }, uExposure: { value: 0 }, uTime: { value: 0 }, uRes: { value: [1, 1] }, uGrain: { value: 0.02 },
+  }),
+};
+const postMesh = new THREE.Mesh(triGeo, P.final);
+postMesh.frustumCulled = false;
+postScene.add(postMesh);
+function runPass(mat, target) {
+  postMesh.material = mat;
+  mat.uniformsNeedUpdate = true;
+  renderer.setRenderTarget(target);
+  renderer.render(postScene, postCam);
+}
+
+const rtOpts = (depth, samples) => ({
+  type: RT_TYPE, depthBuffer: depth, stencilBuffer: false, samples: samples || 0,
+  minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false,
+});
+const rtScene = new THREE.WebGLRenderTarget(4, 4, rtOpts(true, MSAA));
+const rtRays = new THREE.WebGLRenderTarget(4, 4, rtOpts(false));
+const LEVELS = 6;
+const bDown = Array.from({ length: LEVELS }, () => new THREE.WebGLRenderTarget(4, 4, rtOpts(false)));
+const bUp = Array.from({ length: LEVELS - 1 }, () => new THREE.WebGLRenderTarget(4, 4, rtOpts(false)));
+
+function renderBloom() {
+  const pu = P.prefilter.uniforms;
+  pu.tSrc.value = rtScene.texture;
+  pu.uTexel.value[0] = 1 / rtScene.width;
+  pu.uTexel.value[1] = 1 / rtScene.height;
+  runPass(P.prefilter, bDown[0]);
+  for (let i = 1; i < LEVELS; i++) {
+    const s = bDown[i - 1];
+    P.down.uniforms.tSrc.value = s.texture;
+    P.down.uniforms.uTexel.value[0] = 1 / s.width;
+    P.down.uniforms.uTexel.value[1] = 1 / s.height;
+    runPass(P.down, bDown[i]);
+  }
+  let cur = bDown[LEVELS - 1];
+  for (let i = LEVELS - 2; i >= 0; i--) {
+    const uu = P.up.uniforms;
+    uu.tSrc.value = cur.texture;
+    uu.tBase.value = bDown[i].texture;
+    uu.uTexel.value[0] = 1 / cur.width;
+    uu.uTexel.value[1] = 1 / cur.height;
+    runPass(P.up, bUp[i]);
+    cur = bUp[i];
+  }
+}
+
+// ───────────── layout ─────────────
+const buf = new THREE.Vector2();
+const lensTarget = { x: 0, y: 0 };
+function layoutMessage() {
+  const w = window.innerWidth, h = window.innerHeight;
+  const side = w > h * 1.25 && h < 560;
+  document.body.classList.toggle('side', side);
+  const maxH = side ? h * 0.84 : h * 0.5;
+  let fs = side ? Math.min(19, Math.max(13, h / 24)) : Math.min(21, Math.max(14.5, Math.min(w / 24, h / 38)));
+  msgInner.style.fontSize = fs + 'px';
+  for (let i = 0; i < 40 && msgInner.offsetHeight > maxH && fs > 11.5; i++) {
+    fs -= 0.5;
+    msgInner.style.fontSize = fs + 'px';
+  }
+  const r = msgInner.getBoundingClientRect();
+  if (side) {
+    lensTarget.x = Math.max(-0.6, (r.left - 12) / w - 1);
+    lensTarget.y = 0;
+  } else {
+    lensTarget.x = 0;
+    lensTarget.y = Math.min(0.62, Math.max(0, (h - r.top + 8) / h));
+  }
+}
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w, h);
+  renderer.getDrawingBufferSize(buf);
+  const bw = buf.x, bh = buf.y;
+  rtScene.setSize(bw, bh);
+  rtRays.setSize(Math.max(1, bw >> 2), Math.max(1, bh >> 2));
+  let lw = Math.max(1, bw >> 1), lh = Math.max(1, bh >> 1);
+  for (let i = 0; i < LEVELS; i++) {
+    bDown[i].setSize(lw, lh);
+    if (i < LEVELS - 1) bUp[i].setSize(lw, lh);
+    lw = Math.max(1, lw >> 1);
+    lh = Math.max(1, lh >> 1);
+  }
+  camera.aspect = w / h;
+  P.final.uniforms.uRes.value = [bw, bh];
+  layoutMessage();
+}
+
+// ───────────── state ─────────────
+const S = Object.assign({}, INIT);
+const music = new Score();
+const veil = { v: 1 };
+const ptr = [0, 0];
+const ptrT = [0, 0];
+let clock = 0;
+let last = performance.now() / 1000;
+let rippleT = 100;
+let pulse = 0;
+let started = false;
+let ready = false;
+let fbT = -1;
+const fbFired = new Set();
+const vp = new THREE.Matrix4();
+const ivp = new THREE.Matrix4();
+const env = { camPos: [0, 0, 10], invViewProj: ivp.elements, head: null, ripple: 100, pulse: 0, focus: 8, pxScale: 20 };
+const smooth01 = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+// adaptive resolution: keep motion smooth on any device
+let ema = 1 / 60;
+let lastChange = 0;
+let goodFor = 0;
+function adapt(dt) {
+  if (!started || clock < 2 || document.hidden) return;
+  ema += (dt - ema) * 0.06;
+  goodFor = ema < 1 / 56 ? goodFor + dt : 0;
+  if (clock - lastChange < 2.5) return;
+  // 30 fps is fine for this slow, cinematic motion (iPhone Low Power Mode caps at 30);
+  // only trade resolution for speed when it gets clearly slower than that
+  if (ema > 1 / 26 && dpr > Q.dprMin + 0.01) {
+    dprCeil = Math.max(Q.dprMin, dpr - 0.05);
+    dpr = Math.max(Q.dprMin, dpr * 0.8);
+    lastChange = clock;
+    resize();
+  } else if (goodFor > 5 && dpr < dprCeil - 0.01) {
+    dpr = Math.min(dprCeil, dpr + 0.1);
+    lastChange = clock;
+    goodFor = 0;
+    resize();
+  }
+}
+
+let renderedIdle = 0;
+function frame() {
+  const now = performance.now() / 1000;
+  const dt = Math.min(0.1, Math.max(0, now - last));
+  last = now;
+  if (!started && renderedIdle > 2) return; // nothing to show behind the intro
+  clock += dt;
+  if (!gsap && fbT >= 0) {
+    fbT += dt;
+    evalTimeline(fbT, S);
+    for (const k of ['bloom', 'light', 'message']) {
+      if (fbT >= CUES[k] && !fbFired.has(k)) {
+        fbFired.add(k);
+        if (k === 'message') revealMessage(); else music.cue(k);
+      }
+    }
+  }
+  adapt(dt);
+  const k = Math.min(1, dt * 2.2);
+  ptr[0] += (ptrT[0] - ptr[0]) * k;
+  ptr[1] += (ptrT[1] - ptr[1]) * k;
+  rippleT += dt;
+  pulse = Math.max(0, pulse - dt * 0.7);
+
+  const cam = cameraFromState(S, clock, camera.aspect, ptr);
+  camera.position.fromArray(cam.pos);
+  camera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
+  camera.fov = cam.fov;
+  camera.updateProjectionMatrix();
+  const pm = camera.projectionMatrix.elements;
+  pm[8] = -S.lens * lensTarget.x;
+  pm[9] = -S.lens * lensTarget.y;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  camera.updateMatrixWorld();
+  vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  ivp.copy(vp).invert();
+
+  const hm = headMatrix(clock, S.breath);
+  head.matrix.fromArray(hm);
+  head.matrixWorldNeedsUpdate = true;
+  const budK = smooth01(0, 1, S.bud);
+  recept.scale.setScalar(Math.max(budK, 1e-4));
+  core.scale.setScalar(Math.max(budK * (0.7 + 0.3 * Math.min(1, S.core)), 1e-4));
+  const hc = M4.point(hm, [0, 0.1, 0]);
+  env.camPos = cam.pos;
+  env.invViewProj = ivp.elements;
+  env.head = hm;
+  env.ripple = rippleT;
+  env.pulse = pulse;
+  env.focus = Math.hypot(cam.pos[0] - hc[0], cam.pos[1] - hc[1], cam.pos[2] - hc[2]);
+  env.pxScale = buf.y * 0.02;
+  updateUniforms(U, S, clock, env);
+
+  // 1 — scene into HDR target (alpha = geometry mask)
+  renderer.setRenderTarget(rtScene);
+  renderer.render(scene, camera);
+
+  // 2 — light shafts
+  const lc = M4.clip(vp.elements, LIGHT_POS);
+  let rayVis = 0;
+  if (lc[3] > 0.01) {
+    const nx = lc[0] / lc[3], ny = lc[1] / lc[3];
+    const ru = P.rays.uniforms;
+    ru.uLight.value[0] = nx * 0.5 + 0.5;
+    ru.uLight.value[1] = ny * 0.5 + 0.5;
+    ru.uAspect.value = camera.aspect;
+    ru.tScene.value = rtScene.texture;
+    rayVis = 1 - smooth01(1.1, 2.2, Math.max(Math.abs(nx), Math.abs(ny)));
+  }
+  if (S.rays * rayVis > 0.002) runPass(P.rays, rtRays);
+
+  // 3 — bloom
+  renderBloom();
+
+  // 4 — composite, tone map, grade, grain
+  const F = P.final.uniforms;
+  F.tScene.value = rtScene.texture;
+  F.tBloom.value = bUp[0].texture;
+  F.tRays.value = rtRays.texture;
+  F.uBloomStr.value = S.bloomStr;
+  F.uRayStr.value = S.rays * rayVis * 0.22;
+  F.uExposure.value = S.exposure * veil.v;
+  F.uTime.value = clock;
+  runPass(P.final, null);
+  renderedIdle++;
+}
+
+// ───────────── message ─────────────
+function splitMessage() {
+  msgEl.querySelectorAll('p').forEach((p) => {
+    const nodes = Array.from(p.childNodes);
+    p.textContent = '';
+    for (const n of nodes) {
+      if (n.nodeType === 3) {
+        for (const part of n.textContent.split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) {
+            p.appendChild(document.createTextNode(' '));
+            continue;
+          }
+          const w = document.createElement('span');
+          w.className = 'w';
+          for (const ch of Array.from(part)) {
+            const c = document.createElement('span');
+            c.className = 'ch';
+            c.textContent = ch;
+            w.appendChild(c);
+          }
+          p.appendChild(w);
+        }
+      } else if (n.nodeType === 1) {
+        n.classList.add('ch');
+        p.appendChild(n);
+      }
+    }
+  });
+}
+
+let msgTl = null;
+function revealMessage() {
+  music.cue('message');
+  msgEl.classList.add('on');
+  const paras = Array.from(msgEl.querySelectorAll('p'));
+  let at = 0.6;
+  if (gsap) {
+    msgTl = gsap.timeline();
+    paras.forEach((p, i) => {
+      const chars = p.querySelectorAll('.ch');
+      const lastP = i === paras.length - 1;
+      const stg = lastP ? 0.075 : 0.024;
+      msgTl.fromTo(chars, { opacity: 0, y: '0.4em' },
+        { opacity: 1, y: 0, duration: lastP ? 1.8 : 1.1, ease: 'sine.out', stagger: stg }, at);
+      if (lastP) {
+        msgTl.call(() => {
+          music.cue('love');
+          pulse = 1;
+        }, null, at + chars.length * stg);
+        msgTl.call(() => msgEl.classList.add('loved'), null, at + chars.length * stg + 1.9);
+      }
+      at += chars.length * stg + (lastP ? 0 : 0.85 + chars.length * 0.013);
+    });
+    msgTl.to(ctrlEl, { autoAlpha: 1, duration: 1.6, ease: 'sine.inOut' }, at + 2.4);
+  } else {
+    paras.forEach((p, i) => {
+      const chars = p.querySelectorAll('.ch');
+      const lastP = i === paras.length - 1;
+      const stg = lastP ? 0.075 : 0.024;
+      const dur = lastP ? 1.8 : 1.1;
+      chars.forEach((c, j) => {
+        const d = (at + j * stg).toFixed(3);
+        c.style.transition = `opacity ${dur}s ease-out ${d}s, transform ${dur}s ease-out ${d}s`;
+      });
+      at += chars.length * stg + (lastP ? 0 : 0.85 + chars.length * 0.013);
+    });
+    requestAnimationFrame(() => msgEl.classList.add('shown'));
+    setTimeout(() => {
+      pulse = 1;
+      music.cue('love');
+    }, at * 1000);
+    setTimeout(() => msgEl.classList.add('loved'), (at + 1.9) * 1000);
+    setTimeout(() => ctrlEl.classList.add('on'), (at + 2.4) * 1000);
+  }
+}
+
+function resetMessage() {
+  if (msgTl) msgTl.kill();
+  msgTl = null;
+  msgEl.classList.remove('on', 'shown', 'loved');
+  const chars = msgEl.querySelectorAll('.ch');
+  if (gsap) gsap.set(chars, { clearProps: 'opacity,transform' });
+  chars.forEach((c) => (c.style.transition = ''));
+}
+
+// ───────────── timeline ─────────────
+let tl = null;
+if (gsap) {
+  tl = gsap.timeline({ paused: true });
+  for (const [st0, d, e, props] of TIMELINE) tl.to(S, Object.assign({ duration: d, ease: e }, props), st0);
+  tl.call(() => music.cue('bloom'), null, CUES.bloom);
+  tl.call(() => music.cue('light'), null, CUES.light);
+  tl.call(revealMessage, null, CUES.message);
+}
+
+function begin() {
+  if (!ready || started) return;
+  started = true;
+  if (MUSIC_ON) music.start();
+  document.body.classList.add('playing');
+  if (gsap) {
+    gsap.to(introEl, { autoAlpha: 0, duration: 1.4, ease: 'sine.inOut' });
+    tl.play(0);
+  } else {
+    introEl.classList.add('gone');
+    fbT = 0;
+  }
+}
+
+function replay(e) {
+  if (e) e.stopPropagation();
+  if (!gsap) {
+    location.reload();
+    return;
+  }
+  gsap.to(ctrlEl, { autoAlpha: 0, duration: 0.5 });
+  gsap.to(msgEl, { opacity: 0, duration: 1.0, ease: 'sine.inOut' });
+  gsap.to(veil, {
+    v: 0, duration: 1.5, ease: 'sine.inOut',
+    onComplete: () => {
+      tl.pause(0);
+      resetMessage();
+      gsap.set(msgEl, { clearProps: 'opacity' });
+      Object.assign(S, INIT);
+      tl.invalidate();
+      veil.v = 1;
+      if (MUSIC_ON) music.start();
+      tl.restart();
+    },
+  });
+}
+
+function toggleSound(e) {
+  if (e) e.stopPropagation();
+  music.setMuted(!music.muted);
+  soundBtn.setAttribute('aria-pressed', String(!music.muted));
+  soundBtn.classList.toggle('off', music.muted);
+}
+
+if (!MUSIC_ON) soundBtn.style.display = 'none';
+introEl.addEventListener('click', begin);
+introEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    begin();
+  }
+});
+replayBtn.addEventListener('click', replay);
+soundBtn.addEventListener('click', toggleSound);
+window.addEventListener('pointermove', (e) => {
+  ptrT[0] = (e.clientX / window.innerWidth) * 2 - 1;
+  ptrT[1] = (e.clientY / window.innerHeight) * 2 - 1;
+}, { passive: true });
+canvas.addEventListener('click', () => {
+  if (S.idle < 0.5) return;
+  rippleT = 0;
+  pulse = Math.min(1, pulse + 0.6);
+  music.cue('tap');
+});
+document.addEventListener('visibilitychange', () => music.suspend(document.hidden));
+window.addEventListener('resize', resize);
+canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+
+// ───────────── go ─────────────
+splitMessage();
+resize();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutMessage);
+renderer.compile(scene, camera);
+frame();
+if (gsap) {
+  gsap.ticker.add(frame);
+} else {
+  const loop = () => {
+    frame();
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+ready = true;
+document.body.classList.add('ready');
+
+// for previews: window.__kp.seek(seconds)
+window.__kp = {
+  seek(t) {
+    if (!started) {
+      started = true;
+      introEl.style.display = 'none';
+    }
+    if (tl) tl.pause(t);
+    else { fbT = t; evalTimeline(t, S); }
+  },
+  reveal: revealMessage,
+  state: S,
+  info: () => ({ dpr, msaa: MSAA, floatRT: FLOAT_RT, gl2: GL2, petals: Q.petals, gsap: !!gsap, lens: lensTarget }),
+};
+</script>
+</body>
+</html>
